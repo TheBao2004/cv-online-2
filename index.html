@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Map màu | An Khánh</title>
+<title>Bảng màu sơn | Màu Việt Paint</title>
 <meta name="description" content="Tra cứu bảng màu sơn: tìm theo tên màu, xem mã màu và chi tiết từng màu.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -88,16 +88,15 @@ main{padding:28px 0 72px}
 .modal{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;padding:16px}
 .modal.open{display:flex}
 .backdrop{position:absolute;inset:0;background:rgba(10,18,30,.66);animation:fade .2s}
-.sheet{position:relative;background:#fff;border-radius:20px;width:min(900px,100%);max-height:calc(100dvh - 32px);overflow:auto;display:grid;grid-template-columns:1.05fr 1fr;animation:pop .25s cubic-bezier(.2,.8,.3,1)}
-.sheet .big{background:#ddd;min-height:320px}
-.sheet .big img{width:100%;height:100%;object-fit:cover}
-.sheet .body{padding:30px 28px 26px;display:flex;flex-direction:column;gap:16px}
-.sheet h2{font-size:1.9rem;line-height:1.15;font-weight:800;letter-spacing:-.015em;padding-right:36px}
+.sheet{position:relative;background:#fff;border-radius:20px;width:min(760px,100%);max-height:calc(100dvh - 32px);overflow:auto;animation:pop .25s cubic-bezier(.2,.8,.3,1)}
+.gallery{display:flex;gap:3px;height:clamp(150px,34vw,300px);background:#fff}
+.gallery .g{background:#ddd;overflow:hidden;min-width:0}
+.gallery .g img{width:100%;height:100%;object-fit:cover}
+.gallery .g-rect{flex:1}
+.gallery .g-sq{flex:none;aspect-ratio:1/1;height:100%}
+.sheet .body{padding:24px 28px 26px;display:flex;flex-direction:column;gap:14px}
+.sheet h2{font-size:1.9rem;line-height:1.15;font-weight:800;letter-spacing:-.015em}
 .sheet .tag{display:inline-block;align-self:flex-start;background:var(--bg);border-radius:999px;padding:4px 12px;font-size:.82rem;color:var(--muted)}
-.sheet dl{display:grid;grid-template-columns:auto 1fr;gap:10px 18px;font-size:.95rem;border-top:1px solid var(--line);padding-top:16px}
-.sheet dt{color:var(--muted)}
-.sheet dd{font-weight:600;display:flex;align-items:center;gap:8px}
-.dot{width:18px;height:18px;border-radius:50%;border:1px solid rgba(0,0,0,.15);flex:none}
 .sheet .desc{color:#37404d}
 .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto}
 .btn{padding:12px 18px;border-radius:999px;font-weight:600;font-size:.93rem;border:1.5px solid var(--ink);transition:.15s;display:inline-flex;align-items:center;gap:8px}
@@ -125,8 +124,6 @@ footer .copy{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.14);padding
   .nav{display:none}
   .banner .wrap{grid-template-columns:1fr;padding:36px 0}
   .strip{aspect-ratio:16/7}
-  .sheet{grid-template-columns:1fr}
-  .sheet .big{min-height:0;aspect-ratio:16/10}
   footer .wrap{grid-template-columns:1fr}
 }
 @media(max-width:560px){
@@ -181,7 +178,7 @@ footer .copy{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.14);padding
       <p id="bannerText"></p>
       <div class="chips-hero"><span id="heroCount"></span><span>Xem chi tiết từng màu</span><span>Dùng được trên mọi thiết bị</span></div>
     </div>
-    <div class="strip" style="display: none;" id="strip" aria-hidden="true"></div>
+    <div class="strip" id="strip" aria-hidden="true"></div>
   </div>
 </section>
 
@@ -222,15 +219,13 @@ footer .copy{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.14);padding
   <div class="backdrop" id="backdrop"></div>
   <div class="sheet">
     <button class="close" id="closeBtn" type="button" aria-label="Đóng">&times;</button>
-    <div class="big" id="mBig"></div>
+    <div class="gallery">
+      <div class="g g-rect" id="mRect"></div>
+      <div class="g g-sq" id="mSq"></div>
+    </div>
     <div class="body">
       <span class="tag" id="mGroup"></span>
       <h2 id="mName"></h2>
-      <dl>
-        <dt>Mã màu</dt><dd id="mCode"></dd>
-        <dt>Mã HEX</dt><dd><i class="dot" id="mDot"></i><span id="mHex"></span></dd>
-        <dt>Nhóm</dt><dd id="mGroup2"></dd>
-      </dl>
       <p class="desc" id="mDesc"></p>
       <div class="actions">
         <button class="btn" id="copyBtn" type="button">Sao chép mã màu</button>
@@ -249,69 +244,51 @@ footer .copy{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.14);padding
    1. THÔNG TIN CÔNG TY - sửa tại đây
    ===================================================== */
 const COMPANY = {
-  name: "An Khánh",
+  name: "Màu Việt Paint",
   slogan: "Sắc màu cho mọi công trình",
-  phone: "0978 984 135",
-  email: "ankhanhphuongthu@gmail.com",
-  address: "Dịu Nậu, Tây Phương, Hà Nội",
-  logo:   "https://res.cloudinary.com/vwpd831l/image/upload/v1796197204/Frame_5.png",          // link logo
+  phone: "0900 000 000",
+  email: "lienhe@mauvietpaint.vn",
+  address: "123 Đường ABC, Quận 1, TP. Hồ Chí Minh",
+  logo:   "https://placehold.co/200x200/c8102e/ffffff.png?text=MV",          // link logo
   banner: "https://placehold.co/1600x700/10233a/10233a.png",               // link ảnh banner
-  bannerTitle: "Bảng màu PLYWOOD An Khánh",
+  bannerTitle: "Bảng màu sơn chính hãng",
   bannerText: "Chọn màu, xem chi tiết và gọi ngay để được tư vấn phối màu miễn phí cho ngôi nhà của bạn."
 };
 
 /* =====================================================
    2. DANH SÁCH MÀU - thêm / sửa / xóa tại đây
-   img: dán LINK ẢNH màu của bạn vào đây (để trống sẽ dùng ảnh mẫu theo mã HEX)
-   {name:"", code:"", hex:"", group:"", img:""}
+   img:     link ảnh VUÔNG của màu (hiện ở danh sách và trong chi tiết)
+   imgWide: link ảnh CHỮ NHẬT của màu (hiện trong chi tiết). Bỏ trống sẽ dùng lại ảnh vuông
+   Bỏ trống cả hai sẽ dùng ảnh mẫu theo mã HEX
    ===================================================== */
 const sample = h => `https://placehold.co/600x600/${h}/${h}.png`;
+const sampleWide = h => `https://placehold.co/1200x600/${h}/${h}.png`;
 const COLORS = [
-  {name:"9901",   code:"9901", hex:"ffffff", group:"Vân Gỗ", img:"https://res.cloudinary.com/vwpd831l/image/upload/v1796175399/9901.png"},
-  {name:"9603",   code:"9603", hex:"ffffff", group:"Vân Gỗ", img:"https://res.cloudinary.com/vwpd831l/image/upload/v1796175398/9603.png"},
-  {name:"9504",      code:"9504", hex:"ffffff", group:"Vân Gỗ", img:"https://res.cloudinary.com/vwpd831l/image/upload/v1796175398/9504.png"},
-  {name:"8613",      code:"8613", hex:"ffffff", group:"Vân Gỗ", img:"https://res.cloudinary.com/vwpd831l/image/upload/v1796175398/8613.png"},
-  {name:"8106",      code:"8106", hex:"ffffff", group:"Đơn Sắc", img:"https://res.cloudinary.com/vwpd831l/image/upload/v1796182064/8106.png"},
-  {name:"9502",      code:"9502", hex:"ffffff", group:"Vân Gỗ", img:"https://res.cloudinary.com/vwpd831l/image/upload/v1796175398/9502.png"},
-  {name:"9206",      code:"9206", hex:"ffffff", group:"Đơn Sắc", img:"https://res.cloudinary.com/vwpd831l/image/upload/v1796175398/9206.png"},
-  {name:"8612",      code:"8612", hex:"ffffff", group:"Vân Gỗ", img:"https://res.cloudinary.com/vwpd831l/image/upload/v1796175398/8612.png"},
-  {name:"8611",      code:"8611", hex:"ffffff", group:"Vân Gỗ", img:"https://res.cloudinary.com/vwpd831l/image/upload/v1796175398/8611.png"},
-  {name:"8610",      code:"8610", hex:"ffffff", group:"Vân Gỗ", img:"https://res.cloudinary.com/vwpd831l/image/upload/v1796175397/8610.png"},
-  {name:"8230",      code:"8230", hex:"ffffff", group:"Trang Trí", img:"https://res.cloudinary.com/vwpd831l/image/upload/v1796175396/8230.png"},
-  {name:"8609",      code:"8609", hex:"ffffff", group:"Vân Gỗ", img:"https://res.cloudinary.com/vwpd831l/image/upload/v1796175397/8609.png"},
-  {name:"8503",      code:"8503", hex:"ffffff", group:"Vân Gỗ", img:"https://res.cloudinary.com/vwpd831l/image/upload/v1796175397/8503.png"},
-  {name:"8502",      code:"8502", hex:"ffffff", group:"Vân Gỗ", img:"https://res.cloudinary.com/vwpd831l/image/upload/v1796175397/8502.png"},
-  {name:"8446",      code:"8446", hex:"ffffff", group:"Vải", img:"https://res.cloudinary.com/vwpd831l/image/upload/v1796175397/8446.png"},
-  {name:"8333",      code:"8333", hex:"ffffff", group:"Vân Gỗ", img:"https://res.cloudinary.com/vwpd831l/image/upload/v1796175397/8333.png"},
-  {name:"8111",      code:"8111", hex:"ffffff", group:"Đơn Sắc", img:"https://res.cloudinary.com/vwpd831l/image/upload/v1796175396/8111.png"},
-  {name:"8222",      code:"8222", hex:"ffffff", group:"Đơn Sắc", img:"https://res.cloudinary.com/vwpd831l/image/upload/v1796175396/8222.png"},
-  {name:"8206",      code:"8206", hex:"ffffff", group:"Đơn Sắc", img:"https://res.cloudinary.com/vwpd831l/image/upload/v1796175396/8206.png"},
-  {name:"8204",      code:"8204", hex:"ffffff", group:"Đơn Sắc", img:"https://res.cloudinary.com/vwpd831l/image/upload/v1796175396/8204.png"},
-  {name:"8105",      code:"8105", hex:"ffffff", group:"Đơn Sắc", img:"https://res.cloudinary.com/vwpd831l/image/upload/v1796175395/8105.png"},
-  {name:"8042",      code:"8042", hex:"ffffff", group:"Trang Trí", img:"https://res.cloudinary.com/vwpd831l/image/upload/v1796175396/8042.png"},
-  {name:"8104",      code:"8104", hex:"ffffff", group:"Đơn Sắc", img:"https://res.cloudinary.com/vwpd831l/image/upload/v1796175395/8104.png"},
-  {name:"8025",      code:"8025", hex:"ffffff", group:"Đơn Sắc", img:"https://res.cloudinary.com/vwpd831l/image/upload/v1796175395/8025.png"},
-  {name:"8024",      code:"8024", hex:"ffffff", group:"Đơn Sắc", img:"https://res.cloudinary.com/vwpd831l/image/upload/v1796175395/8024.png"},
-  {name:"264",      code:"264", hex:"ffffff", group:"Trang Trí", img:"https://res.cloudinary.com/vwpd831l/image/upload/v1796175395/264.png"},
-  {name:"8001",      code:"8001", hex:"ffffff", group:"Đơn Sắc", img:"https://res.cloudinary.com/vwpd831l/image/upload/v1796175395/8001.png"},
-  {name:"282",      code:"282", hex:"ffffff", group:"Trang Trí", img:"https://res.cloudinary.com/vwpd831l/image/upload/v1796175394/282.png"},
-  {name:"283",      code:"283", hex:"ffffff", group:"Trang Trí", img:"https://res.cloudinary.com/vwpd831l/image/upload/v1796175395/283.png"},
-  {name:"389",      code:"389", hex:"ffffff", group:"Vân Gỗ", img:"https://res.cloudinary.com/vwpd831l/image/upload/v1796175395/389.png"},
-  {name:"265",      code:"265", hex:"ffffff", group:"Trang Trí", img:"https://res.cloudinary.com/vwpd831l/image/upload/v1796175394/265.png"},
-  {name:"911",      code:"911", hex:"ffffff", group:"Vân Gỗ", img:"https://res.cloudinary.com/vwpd831l/image/upload/v1796175394/911.png"},
-  {name:"281",      code:"281", hex:"ffffff", group:"Trang Trí", img:"https://res.cloudinary.com/vwpd831l/image/upload/v1796175394/281.png"},
-  {name:"280",      code:"280", hex:"ffffff", group:"Đơn Sắc", img:"https://res.cloudinary.com/vwpd831l/image/upload/v1796175394/280.png"},
-  {name:"388",      code:"388", hex:"ffffff", group:"Vân Gỗ", img:"https://res.cloudinary.com/vwpd831l/image/upload/v1796175393/388.png"},
-  {name:"268",      code:"268", hex:"ffffff", group:"Trang Trí", img:"https://res.cloudinary.com/vwpd831l/image/upload/v1796175393/268.png"},
-  {name:"269",      code:"269", hex:"ffffff", group:"Đơn Sắc", img:"https://res.cloudinary.com/vwpd831l/image/upload/v1796175393/269.png"},
-  {name:"267",      code:"267", hex:"ffffff", group:"Trang Trí", img:"https://res.cloudinary.com/vwpd831l/image/upload/v1796175393/267.png"},
-  {name:"284",      code:"284", hex:"ffffff", group:"Trang Trí", img:"https://res.cloudinary.com/vwpd831l/image/upload/v1796175393/284.png"},
-  {name:"266",      code:"266", hex:"ffffff", group:"Trang Trí", img:"https://res.cloudinary.com/vwpd831l/image/upload/v1796175393/266.png"},
-  {name:"313",      code:"313", hex:"ffffff", group:"Vân Gỗ", img:"https://res.cloudinary.com/vwpd831l/image/upload/v1796175392/313.png"},
-  {name:"263",      code:"263", hex:"ffffff", group:"Trang Trí", img:"https://res.cloudinary.com/vwpd831l/image/upload/v1796175392/263.png"},
-  {name:"285",      code:"285", hex:"ffffff", group:"Trang Trí", img:"https://res.cloudinary.com/vwpd831l/image/upload/v1796175392/285.png"},
-
-].map(c => ({...c, img: c.img || sample(c.hex)}));
+  {name:"Đỏ Rượu Vang",   code:"MV-101", hex:"8E1B2E", group:"Đỏ - Hồng",   desc:"Đỏ trầm sang trọng, hợp phòng khách và mảng tường nhấn."},
+  {name:"Đỏ Gạch Nung",   code:"MV-102", hex:"B5502F", group:"Đỏ - Hồng",   desc:"Gam đất nung ấm áp, gần gũi, phù hợp phong cách Indochine."},
+  {name:"Hồng Phấn",      code:"MV-103", hex:"F2C6CF", group:"Đỏ - Hồng",   desc:"Hồng nhẹ nhàng cho phòng ngủ bé gái hoặc không gian lãng mạn."},
+  {name:"Hồng San Hô",    code:"MV-104", hex:"F08A7E", group:"Đỏ - Hồng",   desc:"Tươi trẻ và nổi bật, tạo điểm nhấn cho quán cà phê, cửa hàng."},
+  {name:"Cam Hoàng Hôn",  code:"MV-201", hex:"E8782A", group:"Cam - Vàng",  desc:"Cam rực rỡ, tạo cảm giác năng lượng cho khu vực sinh hoạt chung."},
+  {name:"Vàng Nắng",      code:"MV-202", hex:"F4C430", group:"Cam - Vàng",  desc:"Vàng tươi sáng, giúp không gian bếp và phòng ăn thêm vui."},
+  {name:"Vàng Mật Ong",   code:"MV-203", hex:"D9A441", group:"Cam - Vàng",  desc:"Vàng ấm dịu, đi cùng nội thất gỗ rất hài hòa."},
+  {name:"Kem Bơ",         code:"MV-204", hex:"F3E5B8", group:"Cam - Vàng",  desc:"Kem nhạt dễ phối, làm không gian nhỏ trông rộng hơn."},
+  {name:"Xanh Rêu",       code:"MV-301", hex:"5F7A4B", group:"Xanh lá",     desc:"Xanh rêu tự nhiên, mang cảm giác thư giãn như khu vườn."},
+  {name:"Xanh Bạc Hà",    code:"MV-302", hex:"A8DCC5", group:"Xanh lá",     desc:"Mát mắt, hợp phòng trẻ em và không gian làm việc."},
+  {name:"Xanh Ô Liu",     code:"MV-303", hex:"7A7A2E", group:"Xanh lá",     desc:"Ô liu trầm, phù hợp phong cách retro và vintage."},
+  {name:"Xanh Lá Non",    code:"MV-304", hex:"9CCB4F", group:"Xanh lá",     desc:"Xanh non tươi tắn, tạo sức sống cho ban công, lối đi."},
+  {name:"Xanh Biển Sâu",  code:"MV-401", hex:"12456B", group:"Xanh dương",  desc:"Xanh đậm vững chãi, rất hợp văn phòng và phòng làm việc."},
+  {name:"Xanh Da Trời",   code:"MV-402", hex:"7DB9E8", group:"Xanh dương",  desc:"Trong trẻo, thoáng đãng, phù hợp phòng ngủ và phòng tắm."},
+  {name:"Xanh Ngọc",      code:"MV-403", hex:"2A9D8F", group:"Xanh dương",  desc:"Xanh ngọc hiện đại, tạo điểm nhấn nhẹ nhàng mà tinh tế."},
+  {name:"Xanh Pastel",    code:"MV-404", hex:"BFD9EA", group:"Xanh dương",  desc:"Xanh nhạt dịu mắt, dễ kết hợp với trắng và gỗ sáng."},
+  {name:"Tím Oải Hương",  code:"MV-501", hex:"A78BCB", group:"Tím",         desc:"Tím nhạt thư thái, gợi cảm giác nhẹ nhàng như cánh đồng lavender."},
+  {name:"Tím Mận",        code:"MV-502", hex:"5B2A56", group:"Tím",         desc:"Tím đậm quyền quý, hợp tường nhấn phía sau giường hoặc sofa."},
+  {name:"Trắng Tinh Khôi",code:"MV-601", hex:"F7F7F5", group:"Trung tính",  desc:"Trắng sạch, nền tảng cho mọi phong cách nội thất."},
+  {name:"Xám Khói",       code:"MV-602", hex:"9AA0A6", group:"Trung tính",  desc:"Xám trung tính hiện đại, dễ phối cùng mọi gam màu khác."},
+  {name:"Xám Than",       code:"MV-603", hex:"3E434A", group:"Trung tính",  desc:"Xám đậm mạnh mẽ, phù hợp phong cách công nghiệp."},
+  {name:"Be Cát",         code:"MV-604", hex:"D8C3A5", group:"Trung tính",  desc:"Be ấm áp, tạo cảm giác sang trọng, tối giản."},
+  {name:"Nâu Cà Phê",     code:"MV-605", hex:"6F4E37", group:"Trung tính",  desc:"Nâu đậm ấm cúng, hợp phòng làm việc và quán cà phê."},
+  {name:"Đen Mực",        code:"MV-606", hex:"1B1D21", group:"Trung tính",  desc:"Đen sâu, tạo điểm nhấn mạnh cho cửa, khung và chi tiết."}
+].map(c => ({...c, img: c.img || sample(c.hex), imgWide: c.imgWide || c.img || sampleWide(c.hex)}));
 
 /* =====================================================
    3. MÃ XỬ LÝ
@@ -354,8 +331,8 @@ $('filters').addEventListener('click', e => {
 });
 
 // Ảnh có dự phòng: nếu link lỗi sẽ hiện màu theo HEX
-function imgTag(c, eager){
-  return `<img src="${esc(c.img)}" alt="Màu ${esc(c.name)}" ${eager?'':'loading="lazy"'} onerror="this.onerror=null;this.remove()">`;
+function imgTag(c, eager, src = c.img){
+  return `<img src="${esc(src)}" alt="Màu ${esc(c.name)}" ${eager?'':'loading="lazy"'} onerror="this.onerror=null;this.remove()">`;
 }
 
 function render(){
@@ -383,19 +360,16 @@ function openModal(i){
   if(i < 0 || i >= list.length) return;
   current = i;
   const c = list[i];
-  $('mBig').style.background = '#' + c.hex;
-  $('mBig').innerHTML = imgTag(c, true);
-  $('mName').textContent = c.name;
+  $('mRect').style.background = $('mSq').style.background = '#' + c.hex;
+  $('mRect').innerHTML = imgTag(c, true, c.imgWide);
+  $('mSq').innerHTML = imgTag(c, true, c.img);
+  $('mName').textContent = c.code;
   $('mGroup').textContent = c.group;
-  $('mGroup2').textContent = c.group;
-  $('mCode').textContent = c.code;
-  $('mHex').textContent = '#' + c.hex;
-  $('mDot').style.background = '#' + c.hex;
   $('mDesc').textContent = c.desc;
   $('copyBtn').textContent = 'Sao chép mã màu';
   const p = list[i-1], n = list[i+1];
-  $('prevBtn').textContent = p ? '‹ ' + p.name : ''; $('prevBtn').style.visibility = p ? 'visible' : 'hidden';
-  $('nextBtn').textContent = n ? n.name + ' ›' : ''; $('nextBtn').style.visibility = n ? 'visible' : 'hidden';
+  $('prevBtn').textContent = p ? '‹ ' + p.code : ''; $('prevBtn').style.visibility = p ? 'visible' : 'hidden';
+  $('nextBtn').textContent = n ? n.code + ' ›' : ''; $('nextBtn').style.visibility = n ? 'visible' : 'hidden';
   $('modal').classList.add('open');
   document.body.style.overflow = 'hidden';
   $('closeBtn').focus();
@@ -409,7 +383,7 @@ $('closeBtn').onclick = $('backdrop').onclick = closeModal;
 $('prevBtn').onclick = () => openModal(current - 1);
 $('nextBtn').onclick = () => openModal(current + 1);
 $('copyBtn').onclick = async () => {
-  const c = list[current], txt = `${c.name} - ${c.code} - #${c.hex}`;
+  const c = list[current], txt = c.code;
   try { await navigator.clipboard.writeText(txt); }
   catch(_) { const t = document.createElement('textarea'); t.value = txt; document.body.appendChild(t); t.select(); try{document.execCommand('copy')}catch(__){} t.remove(); }
   $('copyBtn').textContent = 'Đã sao chép';
