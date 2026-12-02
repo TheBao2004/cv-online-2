@@ -1,589 +1,435 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Happy Birthday, Cô Gái Xinh Đẹp! 💖</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&amp;family=Playfair+Display:wght@400;700&amp;display=swap');
-        
-        :root {
-            --primary: #ff69b4;
-        }
-        
-        * {
-            transition: all 0.3s ease;
-        }
-        
-        body {
-            font-family: 'Playfair Display', serif;
-            overflow-x: hidden;
-        }
-        
-        .title-font {
-            font-family: 'Dancing Script', cursive;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Map màu | An Khánh</title>
+<meta name="description" content="Tra cứu bảng màu sơn: tìm theo tên màu, xem mã màu và chi tiết từng màu.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#14181f; --muted:#5b6472; --line:#e2e6ec; --bg:#f4f6f8; --card:#fff;
+  --brand:#c8102e; --brand-dark:#9d0c24; --deep:#10233a;
+  --r:14px;
+  font-family:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);line-height:1.55;-webkit-text-size-adjust:100%}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+.wrap{width:min(1200px,100% - 32px);margin-inline:auto}
 
-        .hero {
-            background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 100%);
-            min-height: 100vh;
-            position: relative;
-            overflow: hidden;
-        }
+/* ===== Thanh thông tin ===== */
+.topbar{background:var(--deep);color:#d7dfe9;font-size:.82rem}
+.topbar .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:8px 0}
+.topbar a:hover{color:#fff}
+.topbar span{display:inline-flex;gap:6px;align-items:center}
 
-        .balloon {
-            position: absolute;
-            font-size: 3rem;
-            animation: floatUp 15s linear infinite;
-            z-index: 10;
-        }
+/* ===== Header ===== */
+.header{background:#fff;border-bottom:1px solid var(--line)}
+.header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 0}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.logo{width:52px;height:52px;border-radius:12px;object-fit:cover;flex:none;background:var(--brand)}
+.brand-name{font-weight:800;font-size:1.25rem;line-height:1.15;letter-spacing:-.01em}
+.brand-slogan{font-size:.78rem;color:var(--muted)}
+.nav{display:flex;gap:22px;font-weight:500;font-size:.95rem}
+.nav a{padding:6px 0;border-bottom:2px solid transparent}
+.nav a:hover{border-color:var(--brand)}
+.call{display:inline-flex;align-items:center;gap:8px;background:var(--brand);color:#fff;font-weight:600;padding:11px 18px;border-radius:999px;white-space:nowrap;transition:background .2s}
+.call:hover{background:var(--brand-dark)}
 
-        @keyframes floatUp {
-            0% { transform: translateY(100vh) rotate(0deg); }
-            100% { transform: translateY(-100px) rotate(360deg); }
-        }
+/* ===== Banner ===== */
+.banner{position:relative;color:#fff;background:var(--deep) center/cover no-repeat;isolation:isolate}
+.banner::before{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(16,35,58,.92) 25%,rgba(16,35,58,.45));z-index:-1}
+.banner .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:32px;align-items:center;padding:56px 0}
+.banner h1{font-size:clamp(1.9rem,4.6vw,3.3rem);line-height:1.1;font-weight:800;letter-spacing:-.02em;max-width:16ch}
+.banner p{margin-top:14px;max-width:46ch;color:#d9e2ee}
+.chips-hero{display:flex;gap:8px;margin-top:22px;flex-wrap:wrap}
+.chips-hero span{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);padding:6px 14px;border-radius:999px;font-size:.85rem}
+.strip{display:grid;grid-template-columns:repeat(4,1fr);border-radius:var(--r);overflow:hidden;box-shadow:0 14px 34px rgba(0,0,0,.35);aspect-ratio:4/3}
+.strip i{display:block}
 
-        .flower {
-            position: absolute;
-            font-size: 1.5rem;
-            animation: fall 8s linear infinite;
-            z-index: 5;
-        }
+/* ===== Thanh tìm kiếm ===== */
+.toolbar{position:sticky;top:0;z-index:20;background:rgba(244,246,248,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
+.toolbar .wrap{display:flex;gap:14px;align-items:center;padding:12px 0;flex-wrap:wrap}
+.search{flex:1 1 320px;position:relative}
+.search input{width:100%;font:inherit;padding:13px 44px 13px 46px;border:1.5px solid var(--line);border-radius:999px;background:#fff;color:var(--ink)}
+.search input:focus{border-color:var(--brand);outline:none;box-shadow:0 0 0 4px rgba(200,16,46,.14)}
+.search svg{position:absolute;left:16px;top:50%;translate:0 -50%;color:var(--muted)}
+.search .clear{position:absolute;right:8px;top:50%;translate:0 -50%;width:32px;height:32px;border-radius:50%;font-size:1.2rem;color:var(--muted);display:none}
+.search .clear:hover{background:var(--bg)}
+.filters{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px}
+.filters::-webkit-scrollbar{display:none}
+.filters button{flex:none;padding:9px 16px;border-radius:999px;border:1.5px solid var(--line);background:#fff;font-size:.9rem;font-weight:500;transition:.15s}
+.filters button:hover{border-color:var(--ink)}
+.filters button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
 
-        @keyframes fall {
-            0% { transform: translateY(-100px) rotate(0deg); }
-            100% { transform: translateY(100vh) rotate(720deg); }
-        }
+/* ===== Danh sách màu ===== */
+main{padding:28px 0 72px}
+.count{color:var(--muted);font-size:.92rem;margin-bottom:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:18px}
+.chip{background:var(--card);border-radius:var(--r);overflow:hidden;text-align:left;display:flex;flex-direction:column;box-shadow:0 1px 2px rgba(16,35,58,.08);transition:transform .2s,box-shadow .2s;width:100%}
+.chip:hover{transform:translateY(-4px);box-shadow:0 12px 26px rgba(16,35,58,.16)}
+.chip .pic{aspect-ratio:1/1;background:#ddd;overflow:hidden}
+.chip .pic img{width:100%;height:100%;object-fit:cover;transition:transform .35s}
+.chip:hover .pic img{transform:scale(1.06)}
+.chip .info{padding:12px 14px 14px;border-top:5px solid var(--sw,#ccc)}
+.chip .name{font-weight:600;font-size:1rem;line-height:1.3}
+.chip .code{font-size:.82rem;color:var(--muted);margin-top:2px}
+.empty{text-align:center;padding:64px 16px;color:var(--muted);display:none}
+.empty strong{display:block;color:var(--ink);font-size:1.15rem;margin-bottom:6px}
 
-        .gift-box {
-            width: 180px;
-            height: 180px;
-            background: linear-gradient(#ff1493, #ff69b4);
-            position: relative;
-            border-radius: 12px;
-            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
-            cursor: pointer;
-            animation: shake 0.5s infinite alternate;
-        }
+/* ===== Chi tiết màu ===== */
+.modal{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;padding:16px}
+.modal.open{display:flex}
+.backdrop{position:absolute;inset:0;background:rgba(10,18,30,.66);animation:fade .2s}
+.sheet{position:relative;background:#fff;border-radius:20px;width:min(900px,100%);max-height:calc(100dvh - 32px);overflow:auto;display:grid;grid-template-columns:1.05fr 1fr;animation:pop .25s cubic-bezier(.2,.8,.3,1)}
+.sheet .big{background:#ddd;min-height:320px}
+.sheet .big img{width:100%;height:100%;object-fit:cover}
+.sheet .body{padding:30px 28px 26px;display:flex;flex-direction:column;gap:16px}
+.sheet h2{font-size:1.9rem;line-height:1.15;font-weight:800;letter-spacing:-.015em;padding-right:36px}
+.sheet .tag{display:inline-block;align-self:flex-start;background:var(--bg);border-radius:999px;padding:4px 12px;font-size:.82rem;color:var(--muted)}
+.sheet dl{display:grid;grid-template-columns:auto 1fr;gap:10px 18px;font-size:.95rem;border-top:1px solid var(--line);padding-top:16px}
+.sheet dt{color:var(--muted)}
+.sheet dd{font-weight:600;display:flex;align-items:center;gap:8px}
+.dot{width:18px;height:18px;border-radius:50%;border:1px solid rgba(0,0,0,.15);flex:none}
+.sheet .desc{color:#37404d}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto}
+.btn{padding:12px 18px;border-radius:999px;font-weight:600;font-size:.93rem;border:1.5px solid var(--ink);transition:.15s;display:inline-flex;align-items:center;gap:8px}
+.btn:hover{background:var(--ink);color:#fff}
+.btn.primary{background:var(--brand);border-color:var(--brand);color:#fff}
+.btn.primary:hover{background:var(--brand-dark);border-color:var(--brand-dark)}
+.nav-mini{display:flex;justify-content:space-between;gap:8px;border-top:1px solid var(--line);padding-top:14px}
+.nav-mini button{font-size:.88rem;color:var(--muted);padding:6px 4px;max-width:48%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nav-mini button:hover{color:var(--brand)}
+.close{position:absolute;top:12px;right:12px;z-index:2;width:40px;height:40px;border-radius:50%;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.2);font-size:1.4rem;line-height:1}
+.close:hover{background:var(--bg)}
+@keyframes fade{from{opacity:0}}
+@keyframes pop{from{opacity:0;transform:translateY(16px) scale(.98)}}
 
-        .gift-box::before {
-            content: '';
-            position: absolute;
-            top: 50%;
-            left: 0;
-            right: 0;
-            height: 20px;
-            background: #fff;
-            transform: translateY(-50%);
-        }
+/* ===== Footer ===== */
+footer{background:var(--deep);color:#c9d3e0;padding:36px 0 28px;font-size:.92rem}
+footer .wrap{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:24px}
+footer h3{color:#fff;font-size:1rem;margin-bottom:8px}
+footer p{margin-bottom:4px}
+footer .copy{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.14);padding-top:16px;font-size:.82rem;color:#93a1b4}
+.fab{display:none}
 
-        .gift-box::after {
-            content: '🎀';
-            position: absolute;
-            top: -30px;
-            left: 50%;
-            transform: translateX(-50%);
-            font-size: 3rem;
-        }
-
-        @keyframes shake {
-            from { transform: rotate(-8deg); }
-            to { transform: rotate(8deg); }
-        }
-
-        .lid {
-            position: absolute;
-            top: -40px;
-            left: 10px;
-            right: 10px;
-            height: 60px;
-            background: #ff1493;
-            border-radius: 12px 12px 0 0;
-            z-index: 2;
-        }
-
-        .confetti {
-            position: absolute;
-            width: 10px;
-            height: 10px;
-            border-radius: 2px;
-            animation: confetti-fall 4s linear forwards;
-        }
-
-        @keyframes confetti-fall {
-            0% { transform: translateY(-800px) rotate(0deg); }
-            100% { transform: translateY(800px) rotate(720deg); }
-        }
-
-        .typewriter {
-            overflow: hidden;
-            border-right: .15em solid #ff69b4;
-            white-space: nowrap;
-            animation: typing 4s steps(40, end) forwards,
-                       blink-caret .75s step-end infinite;
-        }
-
-        .polaroid {
-            background: white;
-            padding: 12px;
-            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
-            transform: rotate(-3deg);
-        }
-
-        .polaroid:hover {
-            transform: rotate(0deg) scale(1.05);
-        }
-
-        .modal {
-            animation: modalPop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
-        }
-
-        @keyframes modalPop {
-            0% { transform: scale(0.6); opacity: 0; }
-            100% { transform: scale(1); opacity: 1; }
-        }
-
-        canvas {
-            position: absolute;
-            top: 0;
-            left: 0;
-            z-index: 1;
-            pointer-events: none;
-        }
-    </style>
+/* ===== Responsive ===== */
+@media(max-width:860px){
+  .nav{display:none}
+  .banner .wrap{grid-template-columns:1fr;padding:36px 0}
+  .strip{aspect-ratio:16/7}
+  .sheet{grid-template-columns:1fr}
+  .sheet .big{min-height:0;aspect-ratio:16/10}
+  footer .wrap{grid-template-columns:1fr}
+}
+@media(max-width:560px){
+  .topbar .addr{display:none}
+  .header .call span{display:none}
+  .header .call{padding:11px 13px}
+  .brand-name{font-size:1.05rem}
+  .logo{width:44px;height:44px}
+  .grid{grid-template-columns:repeat(2,1fr);gap:12px}
+  .chip .info{padding:10px 11px 12px}
+  .chip .name{font-size:.92rem}
+  .sheet .body{padding:22px 18px 20px}
+  .sheet h2{font-size:1.5rem}
+  .fab{display:flex;position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:30;width:54px;height:54px;border-radius:50%;background:var(--brand);color:#fff;align-items:center;justify-content:center;box-shadow:0 8px 20px rgba(200,16,46,.45)}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
 </head>
-<body class="bg-pink-50 text-pink-900">
+<body>
 
-    <!-- LANDING SCREEN -->
-    <section id="landing" class="hero flex items-center justify-center relative">
-        <canvas id="fireworks" class="absolute inset-0"></canvas>
-        
-        <!-- Balloons -->
-        <div id="balloons" class="absolute inset-0"></div>
-        
-        <!-- Flowers -->
-        <div id="flowers" class="absolute inset-0"></div>
+<div class="topbar">
+  <div class="wrap">
+    <span class="addr" id="tbAddr"></span>
+    <span><a id="tbMail" href="#"></a></span>
+  </div>
+</div>
 
-        <div class="text-center z-20 px-6 max-w-2xl">
-            <div class="mb-8 flex justify-center">
-                <div class="inline-flex items-center gap-3 bg-white/90 backdrop-blur-md px-8 py-4 rounded-3xl shadow-xl">
-                    <span class="text-5xl">💖</span>
-                    <h1 class="title-font text-6xl md:text-7xl font-bold text-pink-600 tracking-widest">Sinh Nhật Vui Vẻ</h1>
-                    <span class="text-5xl">🎉</span>
-                </div>
-            </div>
-            
-            <p class="text-2xl md:text-3xl mb-12 text-pink-700 font-light">Chúc mừng sinh nhật Hải Hà nha</p>   
-            
-            <!-- Gift Button -->
-            <div onclick="openGift()" class="mx-auto cursor-pointer group">
-                <div class="gift-box mx-auto flex items-center justify-center text-white text-6xl mb-6" id="giftContainer">
-                    <div class="lid" id="lid"></div>
-                    🎁
-                </div>
-                <div class="bg-white text-pink-600 font-bold text-2xl py-6 px-12 rounded-3xl shadow-2xl group-active:scale-95 inline-block">
-                    🎁 Mở món quà đặc biệt của Mầy nhé
-                    <p><small>Nhớ bấm cái Nút <i class="fa-solid fa-music"></i> để nghe nhạc</small></p>
-                </div>
-            </div>
-            
-            <div class="mt-16 flex justify-center gap-8 text-2xl">
-                <button onclick="toggleMusic()" id="musicBtn"
-                        class="bg-white/80 hover:bg-white w-14 h-14 rounded-2xl flex items-center justify-center shadow-lg">
-                    <i class="fa-solid fa-music"></i>
-                </button>
-            </div>
-        </div>
+<header class="header" id="top">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Trang chủ">
+      <img class="logo" id="logo" alt="Logo công ty">
+      <div>
+        <div class="brand-name" id="brandName"></div>
+        <div class="brand-slogan" id="brandSlogan"></div>
+      </div>
+    </a>
+    <nav class="nav" aria-label="Điều hướng">
+      <a href="#bang-mau">Bảng màu</a>
+      <a href="#lien-he">Liên hệ</a>
+    </nav>
+    <a class="call" id="callBtn" href="#">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg>
+      <span id="callText"></span>
+    </a>
+  </div>
+</header>
 
-        <div class="absolute bottom-10 left-1/2 -translate-x-1/2 text-pink-600 text-sm flex flex-col items-center">
-            <div class="animate-bounce">Bấm để nghe nhạc</div>
-        </div>
-    </section>
-
-    <!-- MAIN CONTENT -->
-    <div id="mainContent" class="hidden">
-        
-        <!-- HAPPY BIRTHDAY HEADER -->
-        <div class="bg-gradient-to-r from-pink-500 to-rose-400 py-16 text-white text-center relative overflow-hidden">
-            <div class="absolute inset-0 opacity-20" id="confettiContainer"></div>
-            <h1 class="title-font text-7xl md:text-8xl font-bold mb-4">Happy Birthday!</h1>
-            <p class="text-3xl title-font text-pink-100">Chúc mừng tuổi mới của Mầy 💖</p>
-        </div>
-
-        <!-- MESSAGE CARD -->
-        <section class="py-20 bg-white">
-            <div class="max-w-2xl mx-auto px-6">
-                <div class="bg-gradient-to-br from-pink-50 to-rose-50 border-8 border-pink-200 p-12 rounded-3xl shadow-2xl">
-                    <div class="text-center mb-10">
-                        <span class="inline-block text-6xl mb-6">💌</span>
-                        <h2 class="title-font text-5xl text-pink-600">Lời chúc từ anh</h2>
-                    </div>
-                    
-                    <div id="messageText" class="text-xl md:text-2xl leading-relaxed text-pink-800 min-h-[220px] font-light">
-                    </div>
-                    
-                    <div class="text-right mt-12">
-                        <p class="text-pink-500 text-lg">Người Bạn Online ❤️</p>
-                        <p class="text-pink-400">— Anh Bảo —</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- COUNTDOWN -->
-        <section class="py-20 bg-pink-50">
-            <div class="max-w-4xl mx-auto px-6 text-center">
-                <h2 class="text-4xl title-font mb-10 text-pink-600">Hôm nay là ngày đặc biệt của em ✨</h2>
-                
-                <div class="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-lg mx-auto">
-                    <div class="bg-white rounded-3xl p-8 shadow-lg">
-                        <div id="years" class="text-6xl font-bold text-pink-500">20</div>
-                        <div class="text-pink-400">Tuổi</div>
-                    </div>
-                    <div class="bg-white rounded-3xl p-8 shadow-lg">
-                        <!-- <div id="days" class="text-6xl font-bold text-pink-500">07</div> -->
-                         <div class="text-6xl font-bold text-pink-500">07</div>
-                        <div class="text-pink-400">Ngày</div>
-                    </div>
-                    <div class="bg-white rounded-3xl p-8 shadow-lg">
-                        <div id="hours" class="text-6xl font-bold text-pink-500">07</div>
-                        <div class="text-pink-400">Tháng</div>
-                    </div>
-                    <div class="bg-white rounded-3xl p-8 shadow-lg">
-                        <div id="minutes" class="text-6xl font-bold text-pink-500">2026</div>
-                        <div class="text-pink-400">Năm</div>
-                    </div>
-                </div>
-                
-                <p class="mt-12 text-pink-500 text-lg">Còn rất nhiều niềm vui đang chờ em phía trước!</p>
-            </div>
-        </section>
-
-        <!-- PHOTO ALBUM -->
-        <section class="py-20 bg-white">
-            <div class="max-w-6xl mx-auto px-6">
-                <h2 class="text-center text-5xl title-font text-pink-600 mb-16">Những khoảnh khắc đẹp của Hải Hà 📸</h2>
-                
-                <div class="grid grid-cols-2 md:grid-cols-3 gap-8" id="gallery">
-                    <!-- Images will be injected by JS -->
-                </div>
-            </div>
-        </section>
-
-        <!-- FINAL MESSAGE -->
-        <div class="bg-gradient-to-b from-pink-400 to-pink-600 py-24 text-white text-center">
-            <div class="max-w-xl mx-auto px-6">
-                <p class="text-3xl leading-relaxed title-font">
-                    Cô nương xem có thể giúp anh nâng cấp từ
-                </p>
-                <p class="text-3xl leading-relaxed title-font">
-                    Bạn Online thành Bạn Read Life được không :>
-                </p>
-                <div class="mt-16 text-6xl">💕</div>
-            </div>
-        </div>
+<section class="banner" id="banner">
+  <div class="wrap">
+    <div>
+      <h1 id="bannerTitle"></h1>
+      <p id="bannerText"></p>
+      <div class="chips-hero"><span id="heroCount"></span><span>Xem chi tiết từng màu</span><span>Dùng được trên mọi thiết bị</span></div>
     </div>
+    <div class="strip" style="display: none;" id="strip" aria-hidden="true"></div>
+  </div>
+</section>
 
-    <!-- IMAGE MODAL -->
-    <div id="imageModal" class="hidden fixed inset-0 bg-black/90 z-50 flex items-center justify-center">
-        <div class="relative max-w-3xl w-full mx-4">
-            <button onclick="closeModal()" 
-                    class="absolute -top-12 right-0 text-white text-4xl hover:text-pink-300">
-                ✕
-            </button>
-            <img id="modalImage" src="" class="w-full rounded-3xl shadow-2xl" alt="Memory">
-        </div>
+<div class="toolbar" id="bang-mau">
+  <div class="wrap">
+    <div class="search" role="search">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="Tìm theo tên màu, ví dụ: xanh, đỏ, kem..." autocomplete="off" aria-label="Tìm màu theo tên">
+      <button class="clear" id="clear" type="button" aria-label="Xóa tìm kiếm">&times;</button>
     </div>
+    <div class="filters" id="filters" role="group" aria-label="Lọc theo nhóm màu"></div>
+  </div>
+</div>
 
-    <!-- Audio -->
-    <audio id="birthdayMusic" loop>
-    <!-- <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg"> -->
-        <source src="https://rr4---sn-8pxuuxa-i5okr.googlevideo.com/videoplayback?expire=1783368778&ei=6rdLaozqN7Sv9fwPl57m-QU&ip=112.120.48.126&id=o-AE0WtdBzxB525NeNoJ11oaJ1KiEDzjx-zMzYda9gH8VB&itag=251&source=youtube&requiressl=yes&xpc=EgVo2aDSNQ%3D%3D&rms=au%2Cau&bui=ARmQxEVXyUxS7vIjjBQX5_ZU_KxX1Zt8jc25E99ZJjEQ4-A2E-OkpJq1aMZAg1HKSHSyD55L9B-e5MXr&spc=SQ-umnqQkdDFa8bvOLFz98lgcWT2L_azoheMhEj_yscm&vprv=1&svpuc=1&mime=audio%2Fwebm&rqh=1&gir=yes&clen=4009626&dur=238.921&lmt=1733209405567819&keepalive=yes&fexp=51565116&c=ANDROID_VR&txp=4532434&sparams=expire%2Cei%2Cip%2Cid%2Citag%2Csource%2Crequiressl%2Cxpc%2Cbui%2Cspc%2Cvprv%2Csvpuc%2Cmime%2Crqh%2Cgir%2Cclen%2Cdur%2Clmt&sig=AHEqNM4wRgIhAPrJKH2Xlmbhgb5i9W76dMDRqt3nRPLapr_F6Vr56WfLAiEAr1kUKN1iNUixNk-IW6Cd5BpVtwJIahYvY9ca5NCLljo%3D&redirect_counter=1&rm=sn-i3bde76&rrc=104&req_id=937bbc3a745ba3ee&cms_redirect=yes&cmsv=e&cps=162&ipbypass=yes&met=1783347221,&mh=RU&mip=2402:800:6173:1c53:f118:10d0:8272:678e&mm=31&mn=sn-8pxuuxa-i5okr&ms=au&mt=1783346542&mv=m&mvi=4&pl=50&lsparams=cps,ipbypass,met,mh,mip,mm,mn,ms,mv,mvi,pl,rms&lsig=APaTxxMwRAIgVDly6eomSkqThzqV9rirDS5xA1WxEHbC30yfTJR14ZACIEOuVFT0vPPY87aVQ-FjjzgzVDD588MfdZ74RbsDS9wO" type="audio/mpeg">
-    </audio>
+<main>
+  <div class="wrap">
+    <p class="count" id="count" aria-live="polite"></p>
+    <div class="grid" id="grid"></div>
+    <div class="empty" id="empty"><strong>Không tìm thấy màu phù hợp</strong>Hãy thử từ khóa khác hoặc chọn nhóm &ldquo;Tất cả&rdquo;.</div>
+  </div>
+</main>
 
-    <script>
-        // Tailwind script already loaded via CDN
-        
-        // Sample images - REPLACE THESE WITH YOUR REAL PHOTOS
-        const photos = [
-            "https://scontent.fsgn5-22.fna.fbcdn.net/v/t39.30808-6/495178635_2060157017800168_5611451681023445209_n.jpg?stp=dst-jpg_tt6&cstp=mx1520x2048&ctp=s1520x2048&_nc_cat=110&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=833d8c&_nc_eui2=AeF-MAbIRRhkP7TzriLm5CN4aDqm1dNjM4ZoOqbV02Mzhi-glXP0VNSkKxtyzGWrvNt0_4kzbtuewL_2pedbP0xv&_nc_ohc=MYDxVwGhN7AQ7kNvwGq7lTp&_nc_oc=AdogEmtDieJZ-o7nHXJJtrEpDYD-vNyvXkwrjN9_RzZeHchGPFBfBy5umOk4mj55SsrbfXhV9QkRzz4lN1WqlZaN&_nc_zt=23&_nc_ht=scontent.fsgn5-22.fna&_nc_gid=aMfv8LuAZ-xkM90rbvieWw&_nc_ss=7b2a8&oh=00_AQDZyszHu9Hrr2o8G2HhLlyiDUdzJkK4T15whVyEHYOKyw&oe=6A51A664",
-            "https://scontent.fsgn5-3.fna.fbcdn.net/v/t39.30808-6/490651207_2044549839360886_407719564462142884_n.jpg?stp=dst-jpg_tt6&cstp=mx1366x2048&ctp=s1366x2048&_nc_cat=107&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=833d8c&_nc_eui2=AeHCWKCJw7D3P22BjZPWbKff2fCRc2Aylu_Z8JFzYDKW70pzfAp5R_CU4v6XHn_fRhpvzKEcxMoYgqXQLzhviPCk&_nc_ohc=E5jaRNmMzaYQ7kNvwFJ2Mar&_nc_oc=Ado6KbFkQfXYmgbJ25pEwIHOeOE13pmIl5reTZcrpXbs0Qj8XN20WeAln6ME8KD-ARhDCiJ8mUq9UdlRmsPejRnv&_nc_zt=23&_nc_ht=scontent.fsgn5-3.fna&_nc_gid=RSi7_cYNstQzCzFN6hRjNg&_nc_ss=7b2a8&oh=00_AQBUij-4ckh47EaIIJ5agydGlrGcTTOudcACTv1MDOa1vQ&oe=6A5187C1",
-            "https://p16-common-sign.tiktokcdn-us.com/tos-alisg-i-photomode-sg/4b8d3be78d4843529a29026dc6664099~tplv-photomode-image.jpeg?dr=9616&x-expires=1783522800&x-signature=UgStEmIVs7T5ZKUdXLWG3ixJEdg%3D&t=4d5b0474&ps=13740610&shp=81f88b70&shcp=9b759fb9&idc=useast8&ftpl=1",
-            "https://scontent.fsgn5-9.fna.fbcdn.net/v/t39.30808-6/539816673_2153255508490318_4209707837524246765_n.jpg?stp=dst-jpg_tt6&cstp=mx2048x1364&ctp=s2048x1364&_nc_cat=101&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=833d8c&_nc_eui2=AeFHxWctvDrHA8PJynwxrtyQMzTGp38cZf4zNManfxxl_q4LXVKMXeIs5rV_CqVRgVdj9k1yTvSF0xRvX55MHVYX&_nc_ohc=gFAlwjjA6GYQ7kNvwHl1yFl&_nc_oc=AdoNorzN5RGN5Ylartj_fARp_qbrk-NzGpKnsX8qfTtcNbrJMncRH1OGkWjMB_zhs0rZJTPcwFYvNf1Lw4GjDy5i&_nc_zt=23&_nc_ht=scontent.fsgn5-9.fna&_nc_gid=YCLmpSOl0zeyQJGVN_6ozw&_nc_ss=7b2a8&oh=00_AQAIpmZ0Sa6h11Kkja1Iqw_uyH_1oGJbppzkp78dR1DE7w&oe=6A51953E",
-            "https://scontent.fsgn5-11.fna.fbcdn.net/v/t39.30808-6/741613598_1047517827629867_1811485232164415924_n.jpg?stp=dst-jpg_tt6&cstp=mx1086x1448&ctp=s1086x1448&_nc_cat=104&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_ohc=rgUxXvFnV6IQ7kNvwFVIzfH&_nc_oc=Adr_ntwhpE8PsjgiW6wTh9Ew2bUD5au4NBWenAIIeE9L8IOnNfSkG4bKrYxdm1CoBF5i8Vp1pxZ-e27lUugexUjz&_nc_zt=23&_nc_ht=scontent.fsgn5-11.fna&_nc_gid=PMJ64kayENZAx2bL1G7pWQ&_nc_ss=7b2a8&oh=00_AQDbuRcjMcb_33S_eGPLKSz-VGTxj_jO3jfcB5anVFhiIw&oe=6A51AD4C",
-            "https://scontent.fsgn5-1.fna.fbcdn.net/v/t39.30808-6/649842175_2320138525135348_1508428518762360206_n.jpg?stp=dst-jpg_tt6&cstp=mx1464x2048&ctp=s1464x2048&_nc_cat=101&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=833d8c&_nc_eui2=AeFNNp1yQq0ul-WzDL4L97fjJTi-LcNoT4QlOL4tw2hPhEKZfLZYuxEAfWm0a7nC9vP4esqD5eaukkAnnMmxWdOn&_nc_ohc=7mhTrzfQ20AQ7kNvwFG1fnr&_nc_oc=AdqLdjNdN_Chb--jVWRJ7RZvQ_nCNtHamUY6HpnX_XgCo3zujj_ujeEknsQ0Qzh1vz8Q3j6GRer4neP6V7yom_LX&_nc_zt=23&_nc_ht=scontent.fsgn5-1.fna&_nc_gid=Wm0CzlerYwpLZnWFSd7BpQ&_nc_ss=7b2a8&oh=00_AQBYWDl5GVRnL8KHQzKnfB6ga5XquAci9DO5UIxRwpackA&oe=6A517607"
-        ];
+<footer id="lien-he">
+  <div class="wrap">
+    <div><h3 id="fName"></h3><p id="fSlogan"></p></div>
+    <div><h3>Liên hệ</h3><p id="fPhone"></p><p id="fMail"></p></div>
+    <div><h3>Địa chỉ</h3><p id="fAddr"></p></div>
+    <div class="copy" id="fCopy"></div>
+  </div>
+</footer>
 
-        let musicPlaying = false;
-        const audio = document.getElementById('birthdayMusic');
+<a class="fab" id="fab" href="#" aria-label="Gọi ngay">
+  <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg>
+</a>
 
-        function toggleMusic() {
-            if (musicPlaying) {
-                audio.pause();
-                document.getElementById('musicBtn').innerHTML = `<i class="fa-solid fa-music"></i>`;
-            } else {
-                audio.play();
-                document.getElementById('musicBtn').innerHTML = `<i class="fa-solid fa-pause"></i>`;
-            }
-            musicPlaying = !musicPlaying;
-        }
+<!-- Cửa sổ chi tiết màu -->
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mName">
+  <div class="backdrop" id="backdrop"></div>
+  <div class="sheet">
+    <button class="close" id="closeBtn" type="button" aria-label="Đóng">&times;</button>
+    <div class="big" id="mBig"></div>
+    <div class="body">
+      <span class="tag" id="mGroup"></span>
+      <h2 id="mName"></h2>
+      <dl>
+        <dt>Mã màu</dt><dd id="mCode"></dd>
+        <dt>Mã HEX</dt><dd><i class="dot" id="mDot"></i><span id="mHex"></span></dd>
+        <dt>Nhóm</dt><dd id="mGroup2"></dd>
+      </dl>
+      <p class="desc" id="mDesc"></p>
+      <div class="actions">
+        <button class="btn" id="copyBtn" type="button">Sao chép mã màu</button>
+        <a class="btn primary" id="mCall" href="#">Gọi tư vấn</a>
+      </div>
+      <div class="nav-mini">
+        <button id="prevBtn" type="button"></button>
+        <button id="nextBtn" type="button"></button>
+      </div>
+    </div>
+  </div>
+</div>
 
-        // Create floating balloons
-        function createBalloons() {
-            const container = document.getElementById('balloons');
-            const emojis = ['🎈', '🪩', '💖', '🌸'];
-            
-            setInterval(() => {
-                const balloon = document.createElement('div');
-                balloon.className = 'balloon';
-                balloon.textContent = emojis[Math.floor(Math.random() * emojis.length)];
-                balloon.style.left = Math.random() * 100 + 'vw';
-                balloon.style.animationDuration = (Math.random() * 8 + 12) + 's';
-                balloon.style.opacity = Math.random() * 0.7 + 0.5;
-                container.appendChild(balloon);
-                
-                setTimeout(() => balloon.remove(), 25000);
-            }, 800);
-        }
+<script>
+/* =====================================================
+   1. THÔNG TIN CÔNG TY - sửa tại đây
+   ===================================================== */
+const COMPANY = {
+  name: "An Khánh",
+  slogan: "Sắc màu cho mọi công trình",
+  phone: "0978 984 135",
+  email: "ankhanhphuongthu@gmail.com",
+  address: "Dịu Nậu, Tây Phương, Hà Nội",
+  logo:   "https://res.cloudinary.com/vwpd831l/image/upload/v1796197204/Frame_5.png",          // link logo
+  banner: "https://placehold.co/1600x700/10233a/10233a.png",               // link ảnh banner
+  bannerTitle: "Bảng màu PLYWOOD An Khánh",
+  bannerText: "Chọn màu, xem chi tiết và gọi ngay để được tư vấn phối màu miễn phí cho ngôi nhà của bạn."
+};
 
-        // Create falling flowers
-        function createFlowers() {
-            const container = document.getElementById('flowers');
-            const flowers = ['🌸', '🌺', '🌷', '💐'];
-            
-            setInterval(() => {
-                const flower = document.createElement('div');
-                flower.className = 'flower';
-                flower.textContent = flowers[Math.floor(Math.random() * flowers.length)];
-                flower.style.left = Math.random() * 100 + 'vw';
-                flower.style.animationDuration = (Math.random() * 5 + 6) + 's';
-                flower.style.fontSize = (Math.random() * 1.2 + 1.2) + 'rem';
-                container.appendChild(flower);
-                
-                setTimeout(() => flower.remove(), 15000);
-            }, 300);
-        }
+/* =====================================================
+   2. DANH SÁCH MÀU - thêm / sửa / xóa tại đây
+   img: dán LINK ẢNH màu của bạn vào đây (để trống sẽ dùng ảnh mẫu theo mã HEX)
+   {name:"", code:"", hex:"", group:"", img:""}
+   ===================================================== */
+const sample = h => `https://placehold.co/600x600/${h}/${h}.png`;
+const COLORS = [
+  {name:"9901",   code:"9901", hex:"ffffff", group:"Vân Gỗ", img:"https://res.cloudinary.com/vwpd831l/image/upload/v1796175399/9901.png"},
+  {name:"9603",   code:"9603", hex:"ffffff", group:"Vân Gỗ", img:"https://res.cloudinary.com/vwpd831l/image/upload/v1796175398/9603.png"},
+  {name:"9504",      code:"9504", hex:"ffffff", group:"Vân Gỗ", img:"https://res.cloudinary.com/vwpd831l/image/upload/v1796175398/9504.png"},
+  {name:"8613",      code:"8613", hex:"ffffff", group:"Vân Gỗ", img:"https://res.cloudinary.com/vwpd831l/image/upload/v1796175398/8613.png"},
+  {name:"8106",      code:"8106", hex:"ffffff", group:"Đơn Sắc", img:"https://res.cloudinary.com/vwpd831l/image/upload/v1796182064/8106.png"},
+  {name:"9502",      code:"9502", hex:"ffffff", group:"Vân Gỗ", img:"https://res.cloudinary.com/vwpd831l/image/upload/v1796175398/9502.png"},
+  {name:"9206",      code:"9206", hex:"ffffff", group:"Đơn Sắc", img:"https://res.cloudinary.com/vwpd831l/image/upload/v1796175398/9206.png"},
+  {name:"8612",      code:"8612", hex:"ffffff", group:"Vân Gỗ", img:"https://res.cloudinary.com/vwpd831l/image/upload/v1796175398/8612.png"},
+  {name:"8611",      code:"8611", hex:"ffffff", group:"Vân Gỗ", img:"https://res.cloudinary.com/vwpd831l/image/upload/v1796175398/8611.png"},
+  {name:"8610",      code:"8610", hex:"ffffff", group:"Vân Gỗ", img:"https://res.cloudinary.com/vwpd831l/image/upload/v1796175397/8610.png"},
+  {name:"8230",      code:"8230", hex:"ffffff", group:"Trang Trí", img:"https://res.cloudinary.com/vwpd831l/image/upload/v1796175396/8230.png"},
+  {name:"8609",      code:"8609", hex:"ffffff", group:"Vân Gỗ", img:"https://res.cloudinary.com/vwpd831l/image/upload/v1796175397/8609.png"},
+  {name:"8503",      code:"8503", hex:"ffffff", group:"Vân Gỗ", img:"https://res.cloudinary.com/vwpd831l/image/upload/v1796175397/8503.png"},
+  {name:"8502",      code:"8502", hex:"ffffff", group:"Vân Gỗ", img:"https://res.cloudinary.com/vwpd831l/image/upload/v1796175397/8502.png"},
+  {name:"8446",      code:"8446", hex:"ffffff", group:"Vải", img:"https://res.cloudinary.com/vwpd831l/image/upload/v1796175397/8446.png"},
+  {name:"8333",      code:"8333", hex:"ffffff", group:"Vân Gỗ", img:"https://res.cloudinary.com/vwpd831l/image/upload/v1796175397/8333.png"},
+  {name:"8111",      code:"8111", hex:"ffffff", group:"Đơn Sắc", img:"https://res.cloudinary.com/vwpd831l/image/upload/v1796175396/8111.png"},
+  {name:"8222",      code:"8222", hex:"ffffff", group:"Đơn Sắc", img:"https://res.cloudinary.com/vwpd831l/image/upload/v1796175396/8222.png"},
+  {name:"8206",      code:"8206", hex:"ffffff", group:"Đơn Sắc", img:"https://res.cloudinary.com/vwpd831l/image/upload/v1796175396/8206.png"},
+  {name:"8204",      code:"8204", hex:"ffffff", group:"Đơn Sắc", img:"https://res.cloudinary.com/vwpd831l/image/upload/v1796175396/8204.png"},
+  {name:"8105",      code:"8105", hex:"ffffff", group:"Đơn Sắc", img:"https://res.cloudinary.com/vwpd831l/image/upload/v1796175395/8105.png"},
+  {name:"8042",      code:"8042", hex:"ffffff", group:"Trang Trí", img:"https://res.cloudinary.com/vwpd831l/image/upload/v1796175396/8042.png"},
+  {name:"8104",      code:"8104", hex:"ffffff", group:"Đơn Sắc", img:"https://res.cloudinary.com/vwpd831l/image/upload/v1796175395/8104.png"},
+  {name:"8025",      code:"8025", hex:"ffffff", group:"Đơn Sắc", img:"https://res.cloudinary.com/vwpd831l/image/upload/v1796175395/8025.png"},
+  {name:"8024",      code:"8024", hex:"ffffff", group:"Đơn Sắc", img:"https://res.cloudinary.com/vwpd831l/image/upload/v1796175395/8024.png"},
+  {name:"264",      code:"264", hex:"ffffff", group:"Trang Trí", img:"https://res.cloudinary.com/vwpd831l/image/upload/v1796175395/264.png"},
+  {name:"8001",      code:"8001", hex:"ffffff", group:"Đơn Sắc", img:"https://res.cloudinary.com/vwpd831l/image/upload/v1796175395/8001.png"},
+  {name:"282",      code:"282", hex:"ffffff", group:"Đơn Sắc", img:"https://res.cloudinary.com/vwpd831l/image/upload/v1796175394/282.png"},
+  {name:"283",      code:"283", hex:"ffffff", group:"Đơn Sắc", img:"https://res.cloudinary.com/vwpd831l/image/upload/v1796175395/283.png"},
+  {name:"389",      code:"389", hex:"ffffff", group:"Vân Gỗ", img:"https://res.cloudinary.com/vwpd831l/image/upload/v1796175395/389.png"},
+  {name:"265",      code:"265", hex:"ffffff", group:"Trang Trí", img:"https://res.cloudinary.com/vwpd831l/image/upload/v1796175394/265.png"},
+  {name:"911",      code:"911", hex:"ffffff", group:"Vân Gỗ", img:"https://res.cloudinary.com/vwpd831l/image/upload/v1796175394/911.png"},
+  {name:"281",      code:"281", hex:"ffffff", group:"Trang Trí", img:"https://res.cloudinary.com/vwpd831l/image/upload/v1796175394/281.png"},
+  {name:"280",      code:"280", hex:"ffffff", group:"Đơn Sắc", img:"https://res.cloudinary.com/vwpd831l/image/upload/v1796175394/280.png"},
+  {name:"388",      code:"388", hex:"ffffff", group:"Vân Gỗ", img:"https://res.cloudinary.com/vwpd831l/image/upload/v1796175393/388.png"},
+  {name:"268",      code:"268", hex:"ffffff", group:"Trang Trí", img:"https://res.cloudinary.com/vwpd831l/image/upload/v1796175393/268.png"},
+  {name:"269",      code:"269", hex:"ffffff", group:"Đơn Sắc", img:"https://res.cloudinary.com/vwpd831l/image/upload/v1796175393/269.png"},
+  {name:"267",      code:"267", hex:"ffffff", group:"Trang Trí", img:"https://res.cloudinary.com/vwpd831l/image/upload/v1796175393/267.png"},
+  {name:"284",      code:"284", hex:"ffffff", group:"Trang Trí", img:"https://res.cloudinary.com/vwpd831l/image/upload/v1796175393/284.png"},
+  {name:"266",      code:"266", hex:"ffffff", group:"Trang Trí", img:"https://res.cloudinary.com/vwpd831l/image/upload/v1796175393/266.png"},
+  {name:"313",      code:"313", hex:"ffffff", group:"Vân Gỗ", img:"https://res.cloudinary.com/vwpd831l/image/upload/v1796175392/313.png"},
+  {name:"263",      code:"263", hex:"ffffff", group:"Trang Trí", img:"https://res.cloudinary.com/vwpd831l/image/upload/v1796175392/263.png"},
+  {name:"285",      code:"285", hex:"ffffff", group:"Trang Trí", img:"https://res.cloudinary.com/vwpd831l/image/upload/v1796175392/285.png"},
 
-        // Simple Fireworks using Canvas
-        function launchFireworks() {
-            const canvas = document.getElementById('fireworks');
-            const ctx = canvas.getContext('2d');
-            canvas.width = window.innerWidth;
-            canvas.height = window.innerHeight;
-            
-            let particles = [];
-            
-            class Particle {
-                constructor(x, y, color) {
-                    this.x = x;
-                    this.y = y;
-                    this.color = color;
-                    this.size = Math.random() * 6 + 2;
-                    this.speedX = Math.random() * 8 - 4;
-                    this.speedY = Math.random() * 8 - 6;
-                    this.gravity = 0.08;
-                    this.life = 80;
-                }
-                
-                update() {
-                    this.speedY += this.gravity;
-                    this.x += this.speedX;
-                    this.y += this.speedY;
-                    this.life--;
-                }
-                
-                draw() {
-                    ctx.save();
-                    ctx.globalAlpha = this.life / 80;
-                    ctx.fillStyle = this.color;
-                    ctx.fillRect(this.x, this.y, this.size, this.size);
-                    ctx.restore();
-                }
-            }
-            
-            function explode(x, y) {
-                const colors = ['#ff1493', '#ff69b4', '#ffd700', '#ffffff', '#00ffff'];
-                for (let i = 0; i < 60; i++) {
-                    particles.push(new Particle(x, y, colors[Math.floor(Math.random()*colors.length)]));
-                }
-            }
-            
-            function animate() {
-                ctx.clearRect(0, 0, canvas.width, canvas.height);
-                
-                for (let i = particles.length - 1; i >= 0; i--) {
-                    particles[i].update();
-                    particles[i].draw();
-                    if (particles[i].life <= 0) particles.splice(i, 1);
-                }
-                
-                if (Math.random() < 0.1) {
-                    explode(Math.random() * canvas.width, Math.random() * canvas.height * 0.6);
-                }
-                
-                requestAnimationFrame(animate);
-            }
-            
-            animate();
-            
-            // Initial explosions
-            setTimeout(() => explode(canvas.width/3, canvas.height/3), 300);
-            setTimeout(() => explode(canvas.width*0.7, canvas.height/4), 800);
-        }
+].map(c => ({...c, img: c.img || sample(c.hex)}));
 
-        // Open Gift
-        function openGift() {
-            const gift = document.getElementById('giftContainer');
-            const lid = document.getElementById('lid');
-            
-            // Shake more intensely
-            gift.style.animation = 'shake 0.2s infinite alternate';
-            
-            setTimeout(() => {
-                // Open lid
-                lid.style.transform = 'translateY(-80px) rotate(-25deg)';
-                
-                // Confetti explosion
-                createConfettiBurst();
-                
-                // Show Happy Birthday
-                setTimeout(() => {
-                    document.getElementById('landing').classList.add('hidden');
-                    document.getElementById('mainContent').classList.remove('hidden');
-                    document.getElementById('mainContent').scrollIntoView({ behavior: "smooth" });
-                    
-                    // Launch more fireworks
-                    launchFireworks();
-                }, 800);
-            }, 1200);
-        }
+/* =====================================================
+   3. MÃ XỬ LÝ
+   ===================================================== */
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const norm = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').trim();
+const tel = COMPANY.phone.replace(/[^\d+]/g,'');
 
-        function createConfettiBurst() {
-            const container = document.getElementById('confettiContainer');
-            const colors = ['#ff1493', '#ff69b4', '#ffd700', '#00ffcc', '#ffffff'];
-            
-            for (let i = 0; i < 120; i++) {
-                const confetti = document.createElement('div');
-                confetti.className = 'confetti';
-                confetti.style.left = Math.random() * 100 + '%';
-                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
-                confetti.style.animationDuration = (Math.random() * 3 + 2.5) + 's';
-                confetti.style.animationDelay = Math.random() * 0.6 + 's';
-                confetti.style.width = Math.random() * 12 + 6 + 'px';
-                confetti.style.height = confetti.style.width;
-                container.appendChild(confetti);
-                
-                setTimeout(() => confetti.remove(), 6000);
-            }
-        }
+let activeGroup = 'Tất cả', query = '', list = COLORS.slice(), current = -1, lastFocus = null;
 
-        // Typewriter effect
-        function typewriterEffect() {
-            const text = `Chúc em có một tuổi mới luôn vui vẻ, mạnh khỏe và gặp thật nhiều may mắn. Mong mọi dự định của mầy đều suôn sẻ, luôn giữ được nụ cười trên môi và mỗi ngày đều là một ngày thật ý nghĩa.`;
-            const element = document.getElementById('messageText');
-            let i = 0;
-            
-            function type() {
-                if (i < text.length) {
-                    element.innerHTML += text.charAt(i);
-                    i++;
-                    setTimeout(type, 45);
-                }
-            }
-            
-            type();
-        }
+// Điền thông tin công ty
+document.title = `Bảng màu sơn | ${COMPANY.name}`;
+$('logo').src = COMPANY.logo;
+$('logo').onerror = function(){ this.onerror = null; this.removeAttribute('src'); };
+$('banner').style.backgroundImage = `url("${COMPANY.banner}")`;
+$('brandName').textContent = $('fName').textContent = COMPANY.name;
+$('brandSlogan').textContent = $('fSlogan').textContent = COMPANY.slogan;
+$('callText').textContent = COMPANY.phone;
+['callBtn','fab','mCall'].forEach(id => $(id).href = 'tel:' + tel);
+$('tbAddr').textContent = COMPANY.address;
+$('tbMail').textContent = COMPANY.email; $('tbMail').href = 'mailto:' + COMPANY.email;
+$('bannerTitle').textContent = COMPANY.bannerTitle;
+$('bannerText').textContent = COMPANY.bannerText;
+$('heroCount').textContent = `${COLORS.length} màu có sẵn`;
+$('fPhone').innerHTML = `Điện thoại: <a href="tel:${tel}"><strong>${esc(COMPANY.phone)}</strong></a>`;
+$('fMail').textContent = 'Email: ' + COMPANY.email;
+$('fAddr').textContent = COMPANY.address;
+$('fCopy').textContent = `© ${new Date().getFullYear()} ${COMPANY.name}. Màu thực tế có thể khác nhẹ so với màn hình hiển thị.`;
+$('strip').innerHTML = COLORS.filter((_,i)=>i%2===0).slice(0,12).map(c=>`<i style="background:#${c.hex}"></i>`).join('');
 
-        // Countdown (example: next birthday)
-        function startCountdown() {
-            // Giả sử sinh nhật là ngày 15/07
-            const birthday = new Date(new Date().getFullYear(), 6, 15); // July 15th
-            
-            if (birthday < new Date()) {
-                birthday.setFullYear(birthday.getFullYear() + 1);
-            }
-            
-            const interval = setInterval(() => {
-                const now = new Date().getTime();
-                const distance = birthday - now;
-                
-                if (distance < 0) {
-                    clearInterval(interval);
-                    return;
-                }
-                
-                const days = Math.floor(distance / (1000 * 60 * 60 * 24));
-                const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-                const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
-                
-                document.getElementById('days').textContent = String(days).padStart(2, '0');
-                document.getElementById('hours').textContent = String(hours).padStart(2, '0');
-                document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
-            }, 1000);
-        }
+// Nhóm màu
+const groups = ['Tất cả', ...new Set(COLORS.map(c => c.group))];
+$('filters').innerHTML = groups.map(g => `<button type="button" data-g="${esc(g)}" aria-pressed="${g===activeGroup}">${esc(g)}</button>`).join('');
+$('filters').addEventListener('click', e => {
+  const b = e.target.closest('button'); if(!b) return;
+  activeGroup = b.dataset.g;
+  [...$('filters').children].forEach(x => x.setAttribute('aria-pressed', x === b));
+  render();
+});
 
-        // Gallery
-        function createGallery() {
-            const gallery = document.getElementById('gallery');
-            
-            photos.forEach((src, index) => {
-                const div = document.createElement('div');
-                div.className = `polaroid cursor-pointer ${index % 2 === 0 ? '-rotate-3' : 'rotate-3'}`;
-                div.innerHTML = `
-                    <img src="${src}" class="w-full h-64 object-cover" alt="Kỷ niệm ${index+1}">
-                    <div class="text-center text-pink-400 mt-3 text-sm">Kỷ niệm ${index+1}</div>
-                `;
-                div.onclick = () => showImage(src);
-                gallery.appendChild(div);
-            });
-        }
+// Ảnh có dự phòng: nếu link lỗi sẽ hiện màu theo HEX
+function imgTag(c, eager){
+  return `<img src="${esc(c.img)}" alt="Màu ${esc(c.name)}" ${eager?'':'loading="lazy"'} onerror="this.onerror=null;this.remove()">`;
+}
 
-        function showImage(src) {
-            document.getElementById('modalImage').src = src;
-            document.getElementById('imageModal').classList.remove('hidden');
-            document.getElementById('imageModal').classList.add('flex');
-        }
+function render(){
+  const q = norm(query);
+  list = COLORS.filter(c => (activeGroup === 'Tất cả' || c.group === activeGroup) && (!q || norm(c.name).includes(q)));
+  $('grid').innerHTML = list.map((c,i) => `
+    <button class="chip" type="button" data-i="${i}" style="--sw:#${c.hex}" aria-label="Xem chi tiết màu ${esc(c.name)}">
+      <div class="pic" style="background:#${c.hex}">${imgTag(c)}</div>
+      <div class="info"><div class="name">${esc(c.name)}</div><div class="code">${esc(c.code)}</div></div>
+    </button>`).join('');
+  $('empty').style.display = list.length ? 'none' : 'block';
+  $('count').textContent = list.length ? `Hiển thị ${list.length} màu${q ? ` cho "${query.trim()}"` : ''}` : '';
+  $('clear').style.display = query ? 'block' : 'none';
+}
 
-        function closeModal() {
-            const modal = document.getElementById('imageModal');
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
-        }
+$('grid').addEventListener('click', e => {
+  const b = e.target.closest('.chip'); if(!b) return;
+  lastFocus = b; openModal(+b.dataset.i);
+});
+$('q').addEventListener('input', e => { query = e.target.value; render(); });
+$('clear').addEventListener('click', () => { $('q').value = ''; query = ''; render(); $('q').focus(); });
 
-        // Keyboard ESC support
-        document.addEventListener('keydown', function(e) {
-            if (e.key === "Escape") {
-                const modal = document.getElementById('imageModal');
-                if (!modal.classList.contains('hidden')) closeModal();
-            }
-        });
+// Chi tiết màu
+function openModal(i){
+  if(i < 0 || i >= list.length) return;
+  current = i;
+  const c = list[i];
+  $('mBig').style.background = '#' + c.hex;
+  $('mBig').innerHTML = imgTag(c, true);
+  $('mName').textContent = c.name;
+  $('mGroup').textContent = c.group;
+  $('mGroup2').textContent = c.group;
+  $('mCode').textContent = c.code;
+  $('mHex').textContent = '#' + c.hex;
+  $('mDot').style.background = '#' + c.hex;
+  $('mDesc').textContent = c.desc;
+  $('copyBtn').textContent = 'Sao chép mã màu';
+  const p = list[i-1], n = list[i+1];
+  $('prevBtn').textContent = p ? '‹ ' + p.name : ''; $('prevBtn').style.visibility = p ? 'visible' : 'hidden';
+  $('nextBtn').textContent = n ? n.name + ' ›' : ''; $('nextBtn').style.visibility = n ? 'visible' : 'hidden';
+  $('modal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+  $('closeBtn').focus();
+}
+function closeModal(){
+  $('modal').classList.remove('open');
+  document.body.style.overflow = '';
+  if(lastFocus && document.contains(lastFocus)) lastFocus.focus();
+}
+$('closeBtn').onclick = $('backdrop').onclick = closeModal;
+$('prevBtn').onclick = () => openModal(current - 1);
+$('nextBtn').onclick = () => openModal(current + 1);
+$('copyBtn').onclick = async () => {
+  const c = list[current], txt = `${c.name} - ${c.code} - #${c.hex}`;
+  try { await navigator.clipboard.writeText(txt); }
+  catch(_) { const t = document.createElement('textarea'); t.value = txt; document.body.appendChild(t); t.select(); try{document.execCommand('copy')}catch(__){} t.remove(); }
+  $('copyBtn').textContent = 'Đã sao chép';
+};
+document.addEventListener('keydown', e => {
+  if(!$('modal').classList.contains('open')) return;
+  if(e.key === 'Escape') closeModal();
+  if(e.key === 'ArrowLeft') openModal(current - 1);
+  if(e.key === 'ArrowRight') openModal(current + 1);
+});
+// Vuốt trái/phải trên điện thoại để đổi màu
+let sx = null;
+$('modal').addEventListener('touchstart', e => sx = e.touches[0].clientX, {passive:true});
+$('modal').addEventListener('touchend', e => {
+  if(sx === null) return;
+  const dx = e.changedTouches[0].clientX - sx; sx = null;
+  if(Math.abs(dx) > 70) openModal(current + (dx < 0 ? 1 : -1));
+}, {passive:true});
 
-        // Initialize everything
-        window.onload = function() {
-            createBalloons();
-            createFlowers();
-            launchFireworks();
-            typewriterEffect();
-            startCountdown();
-            createGallery();
-            
-            // Auto play music (muted first - user must interact)
-            audio.volume = 0.6;
-            
-            // Make sure main content is scrollable
-            console.log('%c🎉 Happy Birthday Page loaded successfully!', 'color: #ff1493; font-size: 16px; font-family: Dancing Script');
-        };
-
-        // Responsive canvas resize
-        window.addEventListener('resize', () => {
-            const canvas = document.getElementById('fireworks');
-            if (canvas) {
-                canvas.width = window.innerWidth;
-                canvas.height = window.innerHeight;
-            }
-        });
-    </script>
+render();
+</script>
 </body>
 </html>
