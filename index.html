@@ -2,407 +2,303 @@
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Bảng màu sơn | Màu Việt Paint</title>
-<meta name="description" content="Tra cứu bảng màu sơn: tìm theo tên màu, xem mã màu và chi tiết từng màu.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bản Map Màu – Tên Công Ty</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
-  --ink:#14181f; --muted:#5b6472; --line:#e2e6ec; --bg:#f4f6f8; --card:#fff;
-  --brand:#c8102e; --brand-dark:#9d0c24; --deep:#10233a;
-  --r:14px;
-  font-family:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --ink:#10283a; --ink2:#1d3b52; --paper:#f4f6f7; --card:#ffffff;
+  --line:#dbe2e6; --muted:#5d7080; --accent:#f2a900; --accent-d:#c88a00;
+  --radius:14px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--ink);line-height:1.55;-webkit-text-size-adjust:100%}
+body{font-family:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--paper);color:var(--ink);line-height:1.5;-webkit-text-size-adjust:100%}
 img{display:block;max-width:100%}
-a{color:inherit;text-decoration:none}
-button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
-:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
-.wrap{width:min(1200px,100% - 32px);margin-inline:auto}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 
-/* ===== Thanh thông tin ===== */
-.topbar{background:var(--deep);color:#d7dfe9;font-size:.82rem}
-.topbar .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:8px 0}
-.topbar a:hover{color:#fff}
-.topbar span{display:inline-flex;gap:6px;align-items:center}
+/* ===== HEADER ===== */
+.topbar{background:var(--ink);color:#cfdbe3;font-size:.85rem}
+.topbar .wrap{display:flex;justify-content:space-between;gap:.5rem 1.5rem;flex-wrap:wrap;padding:.5rem 1rem}
+.topbar a{text-decoration:none;font-weight:600;color:#fff}
+.topbar a:hover{color:var(--accent)}
+.wrap{max-width:1240px;margin:0 auto}
 
-/* ===== Header ===== */
-.header{background:#fff;border-bottom:1px solid var(--line)}
-.header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 0}
-.brand{display:flex;align-items:center;gap:12px;min-width:0}
-.logo{width:52px;height:52px;border-radius:12px;object-fit:cover;flex:none;background:var(--brand)}
-.brand-name{font-weight:800;font-size:1.25rem;line-height:1.15;letter-spacing:-.01em}
+.brandbar{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+.brandbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.7rem 1rem}
+.brand{display:flex;align-items:center;gap:.8rem;text-decoration:none;min-width:0}
+.logo{width:52px;height:52px;border-radius:12px;flex:none;object-fit:cover;background:var(--ink)}
+.brand-name{font-weight:800;font-size:1.2rem;letter-spacing:-.01em;line-height:1.15}
 .brand-slogan{font-size:.78rem;color:var(--muted)}
-.nav{display:flex;gap:22px;font-weight:500;font-size:.95rem}
-.nav a{padding:6px 0;border-bottom:2px solid transparent}
-.nav a:hover{border-color:var(--brand)}
-.call{display:inline-flex;align-items:center;gap:8px;background:var(--brand);color:#fff;font-weight:600;padding:11px 18px;border-radius:999px;white-space:nowrap;transition:background .2s}
-.call:hover{background:var(--brand-dark)}
+.call{display:inline-flex;align-items:center;gap:.5rem;background:var(--accent);color:var(--ink);font-weight:700;text-decoration:none;padding:.65rem 1.1rem;border-radius:999px;white-space:nowrap;transition:background .2s}
+.call:hover{background:var(--accent-d)}
+.call svg{width:18px;height:18px}
 
-/* ===== Banner ===== */
-.banner{position:relative;color:#fff;background:var(--deep) center/cover no-repeat;isolation:isolate}
-.banner::before{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(16,35,58,.92) 25%,rgba(16,35,58,.45));z-index:-1}
-.banner .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:32px;align-items:center;padding:56px 0}
-.banner h1{font-size:clamp(1.9rem,4.6vw,3.3rem);line-height:1.1;font-weight:800;letter-spacing:-.02em;max-width:16ch}
-.banner p{margin-top:14px;max-width:46ch;color:#d9e2ee}
-.chips-hero{display:flex;gap:8px;margin-top:22px;flex-wrap:wrap}
-.chips-hero span{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);padding:6px 14px;border-radius:999px;font-size:.85rem}
-.strip{display:grid;grid-template-columns:repeat(4,1fr);border-radius:var(--r);overflow:hidden;box-shadow:0 14px 34px rgba(0,0,0,.35);aspect-ratio:4/3}
-.strip i{display:block}
+.banner{position:relative;color:#fff;background:var(--ink) center/cover no-repeat;
+  background-image:linear-gradient(100deg,rgba(16,40,58,.92) 30%,rgba(16,40,58,.35)),var(--banner-img,none)}
+.banner .wrap{padding:3.2rem 1rem 3.6rem}
+.banner h1{font-size:clamp(1.8rem,5vw,3.2rem);font-weight:800;letter-spacing:-.02em;line-height:1.1;max-width:16ch}
+.banner p{margin-top:.9rem;max-width:46ch;color:#dbe6ed;font-size:1.02rem}
+.swatchline{display:flex;margin-top:1.6rem;height:10px;max-width:420px;border-radius:99px;overflow:hidden}
+.swatchline i{flex:1}
 
-/* ===== Thanh tìm kiếm ===== */
-.toolbar{position:sticky;top:0;z-index:20;background:rgba(244,246,248,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
-.toolbar .wrap{display:flex;gap:14px;align-items:center;padding:12px 0;flex-wrap:wrap}
-.search{flex:1 1 320px;position:relative}
-.search input{width:100%;font:inherit;padding:13px 44px 13px 46px;border:1.5px solid var(--line);border-radius:999px;background:#fff;color:var(--ink)}
-.search input:focus{border-color:var(--brand);outline:none;box-shadow:0 0 0 4px rgba(200,16,46,.14)}
-.search svg{position:absolute;left:16px;top:50%;translate:0 -50%;color:var(--muted)}
-.search .clear{position:absolute;right:8px;top:50%;translate:0 -50%;width:32px;height:32px;border-radius:50%;font-size:1.2rem;color:var(--muted);display:none}
-.search .clear:hover{background:var(--bg)}
-.filters{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px}
-.filters::-webkit-scrollbar{display:none}
-.filters button{flex:none;padding:9px 16px;border-radius:999px;border:1.5px solid var(--line);background:#fff;font-size:.9rem;font-weight:500;transition:.15s}
-.filters button:hover{border-color:var(--ink)}
-.filters button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+/* ===== SEARCH ===== */
+.tools{max-width:1240px;margin:-26px auto 0;padding:0 1rem;position:relative;z-index:5}
+.searchbox{display:flex;align-items:center;gap:.7rem;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:.35rem .5rem .35rem 1rem;box-shadow:0 10px 30px -12px rgba(16,40,58,.35)}
+.searchbox svg{width:22px;height:22px;color:var(--muted);flex:none}
+.searchbox input{flex:1;min-width:0;border:0;background:transparent;font:inherit;font-size:1.05rem;padding:.8rem 0;color:var(--ink)}
+.searchbox input:focus{outline:none}
+.searchbox:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px rgba(242,169,0,.3)}
+.clear{border:0;background:var(--paper);width:36px;height:36px;border-radius:50%;cursor:pointer;font-size:1.2rem;color:var(--muted);display:none}
+.clear.show{display:block}
+.chips{display:flex;gap:.5rem;margin-top:.9rem;overflow-x:auto;padding:.2rem .1rem .5rem;scrollbar-width:thin}
+.chip{flex:none;border:1px solid var(--line);background:#fff;color:var(--ink);font:inherit;font-weight:600;font-size:.92rem;padding:.5rem .95rem;border-radius:999px;cursor:pointer;display:inline-flex;align-items:center;gap:.45rem;transition:background .15s,color .15s,border-color .15s}
+.chip small{font-weight:600;font-size:.76rem;color:var(--muted);background:var(--paper);border-radius:99px;padding:.05rem .45rem}
+.chip:hover{border-color:var(--ink)}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.chip.on small{background:var(--accent);color:var(--ink)}
+.count{margin:.5rem 0 .2rem;color:var(--muted);font-size:.92rem}
 
-/* ===== Danh sách màu ===== */
-main{padding:28px 0 72px}
-.count{color:var(--muted);font-size:.92rem;margin-bottom:18px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:18px}
-.chip{background:var(--card);border-radius:var(--r);overflow:hidden;text-align:left;display:flex;flex-direction:column;box-shadow:0 1px 2px rgba(16,35,58,.08);transition:transform .2s,box-shadow .2s;width:100%}
-.chip:hover{transform:translateY(-4px);box-shadow:0 12px 26px rgba(16,35,58,.16)}
-.chip .pic{aspect-ratio:1/1;background:#ddd;overflow:hidden}
-.chip .pic img{width:100%;height:100%;object-fit:cover;transition:transform .35s}
-.chip:hover .pic img{transform:scale(1.06)}
-.chip .info{padding:12px 14px 14px;border-top:5px solid var(--sw,#ccc)}
-.chip .name{font-weight:600;font-size:1rem;line-height:1.3}
-.chip .code{font-size:.82rem;color:var(--muted);margin-top:2px}
-.empty{text-align:center;padding:64px 16px;color:var(--muted);display:none}
-.empty strong{display:block;color:var(--ink);font-size:1.15rem;margin-bottom:6px}
+/* ===== GRID ===== */
+main{max-width:1240px;margin:0 auto;padding:0 1rem 3rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:1rem;margin-top:.8rem}
+.item{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;cursor:pointer;text-align:left;font:inherit;color:inherit;padding:0;transition:transform .18s,box-shadow .18s}
+.item:hover{transform:translateY(-3px);box-shadow:0 12px 24px -14px rgba(16,40,58,.45)}
+.item .thumb{aspect-ratio:1/1;background:#e9eef1;overflow:hidden}
+.item .thumb img{width:100%;height:100%;object-fit:cover}
+.item .meta{padding:.7rem .85rem .85rem;border-top:3px solid var(--c,var(--accent))}
+.item .name{font-weight:700;font-size:.98rem;word-break:break-word}
+.item .hint{font-size:.78rem;color:var(--muted)}
+.empty{grid-column:1/-1;text-align:center;padding:3rem 1rem;color:var(--muted)}
+.empty b{display:block;color:var(--ink);font-size:1.1rem;margin-bottom:.3rem}
 
-/* ===== Chi tiết màu ===== */
-.modal{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;padding:16px}
-.modal.open{display:flex}
-.backdrop{position:absolute;inset:0;background:rgba(10,18,30,.66);animation:fade .2s}
-.sheet{position:relative;background:#fff;border-radius:20px;width:min(760px,100%);max-height:calc(100dvh - 32px);overflow:auto;animation:pop .25s cubic-bezier(.2,.8,.3,1)}
-.gallery{display:flex;gap:3px;height:clamp(150px,34vw,300px);background:#fff}
-.gallery .g{background:#ddd;overflow:hidden;min-width:0}
-.gallery .g img{width:100%;height:100%;object-fit:cover}
-.gallery .g-rect{flex:1}
-.gallery .g-sq{flex:none;aspect-ratio:1/1;height:100%}
-.sheet .body{padding:24px 28px 26px;display:flex;flex-direction:column;gap:14px}
-.sheet h2{font-size:1.9rem;line-height:1.15;font-weight:800;letter-spacing:-.015em}
-.sheet .tag{display:inline-block;align-self:flex-start;background:var(--bg);border-radius:999px;padding:4px 12px;font-size:.82rem;color:var(--muted)}
-.sheet .desc{color:#37404d}
-.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto}
-.btn{padding:12px 18px;border-radius:999px;font-weight:600;font-size:.93rem;border:1.5px solid var(--ink);transition:.15s;display:inline-flex;align-items:center;gap:8px}
-.btn:hover{background:var(--ink);color:#fff}
-.btn.primary{background:var(--brand);border-color:var(--brand);color:#fff}
-.btn.primary:hover{background:var(--brand-dark);border-color:var(--brand-dark)}
-.nav-mini{display:flex;justify-content:space-between;gap:8px;border-top:1px solid var(--line);padding-top:14px}
-.nav-mini button{font-size:.88rem;color:var(--muted);padding:6px 4px;max-width:48%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.nav-mini button:hover{color:var(--brand)}
-.close{position:absolute;top:12px;right:12px;z-index:2;width:40px;height:40px;border-radius:50%;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.2);font-size:1.4rem;line-height:1}
-.close:hover{background:var(--bg)}
-@keyframes fade{from{opacity:0}}
-@keyframes pop{from{opacity:0;transform:translateY(16px) scale(.98)}}
+/* ===== MODAL DETAIL ===== */
+.overlay{position:fixed;inset:0;background:rgba(10,24,35,.72);display:none;align-items:center;justify-content:center;z-index:50;padding:1rem}
+.overlay.open{display:flex}
+.modal{background:#fff;border-radius:18px;width:100%;max-width:620px;max-height:calc(100dvh - 2rem);display:flex;flex-direction:column;overflow:hidden;animation:pop .22s ease}
+@keyframes pop{from{transform:scale(.96);opacity:0}to{transform:none;opacity:1}}
+.m-head{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.9rem 1.1rem;border-bottom:1px solid var(--line)}
+.m-title{font-size:1.35rem;font-weight:800;word-break:break-word}
+.m-sub{font-size:.82rem;color:var(--muted)}
+.m-close{border:0;background:var(--paper);width:40px;height:40px;border-radius:50%;font-size:1.4rem;cursor:pointer;flex:none}
+.m-close:hover{background:var(--line)}
+.m-body{overflow-y:auto;padding:1.1rem;display:flex;flex-direction:column;gap:1.1rem}
+.fig{margin:0}
+.fig figcaption{font-size:.8rem;color:var(--muted);margin-bottom:.4rem;font-weight:600}
+.fig img{width:100%;height:auto;border-radius:12px;background:#e9eef1;border:1px solid var(--line)}
+.fig.sq img{aspect-ratio:1/1;object-fit:cover}
+.fig.wd img{aspect-ratio:16/9;object-fit:cover}
+.m-nav{display:flex;gap:.6rem;padding:.8rem 1.1rem;border-top:1px solid var(--line)}
+.m-nav button{flex:1;border:1px solid var(--line);background:#fff;border-radius:10px;padding:.7rem;font:inherit;font-weight:600;cursor:pointer;color:var(--ink)}
+.m-nav button:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
 
-/* ===== Footer ===== */
-footer{background:var(--deep);color:#c9d3e0;padding:36px 0 28px;font-size:.92rem}
-footer .wrap{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:24px}
-footer h3{color:#fff;font-size:1rem;margin-bottom:8px}
-footer p{margin-bottom:4px}
-footer .copy{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.14);padding-top:16px;font-size:.82rem;color:#93a1b4}
-.fab{display:none}
+/* ===== FOOTER ===== */
+footer{background:var(--ink);color:#b9c8d3;font-size:.9rem}
+footer .wrap{padding:1.6rem 1rem;display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem}
+footer strong{color:#fff}
 
-/* ===== Responsive ===== */
-@media(max-width:860px){
-  .nav{display:none}
-  .banner .wrap{grid-template-columns:1fr;padding:36px 0}
-  .strip{aspect-ratio:16/7}
-  footer .wrap{grid-template-columns:1fr}
-}
-@media(max-width:560px){
-  .topbar .addr{display:none}
-  .header .call span{display:none}
-  .header .call{padding:11px 13px}
-  .brand-name{font-size:1.05rem}
+@media (max-width:560px){
+  .brand-slogan{display:none}
+  .call span{display:none}
+  .call{padding:.7rem}
   .logo{width:44px;height:44px}
-  .grid{grid-template-columns:repeat(2,1fr);gap:12px}
-  .chip .info{padding:10px 11px 12px}
-  .chip .name{font-size:.92rem}
-  .sheet .body{padding:22px 18px 20px}
-  .sheet h2{font-size:1.5rem}
-  .fab{display:flex;position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:30;width:54px;height:54px;border-radius:50%;background:var(--brand);color:#fff;align-items:center;justify-content:center;box-shadow:0 8px 20px rgba(200,16,46,.45)}
+  .grid{grid-template-columns:repeat(2,1fr);gap:.7rem}
+  .banner .wrap{padding:2.2rem 1rem 3rem}
 }
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 
-<div class="topbar">
-  <div class="wrap">
-    <span class="addr" id="tbAddr"></span>
-    <span><a id="tbMail" href="#"></a></span>
-  </div>
-</div>
+<!-- ===== HEADER ===== -->
+<div class="topbar"><div class="wrap">
+  <span>Địa chỉ: Số 1, Đường ABC, Quận XYZ, Hà Nội</span>
+  <span>Hotline: <a href="tel:0900000000">0900 000 000</a> &nbsp;|&nbsp; <a href="mailto:info@congty.vn">info@congty.vn</a></span>
+</div></div>
 
-<header class="header" id="top">
-  <div class="wrap">
-    <a class="brand" href="#top" aria-label="Trang chủ">
-      <img class="logo" id="logo" alt="Logo công ty">
-      <div>
-        <div class="brand-name" id="brandName"></div>
-        <div class="brand-slogan" id="brandSlogan"></div>
-      </div>
-    </a>
-    <nav class="nav" aria-label="Điều hướng">
-      <a href="#bang-mau">Bảng màu</a>
-      <a href="#lien-he">Liên hệ</a>
-    </nav>
-    <a class="call" id="callBtn" href="#">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg>
-      <span id="callText"></span>
-    </a>
-  </div>
-</header>
+<header class="brandbar"><div class="wrap">
+  <a class="brand" href="#top" id="top">
+    <!-- Thay link logo của bạn vào src -->
+    <img class="logo" src="https://placehold.co/120x120/10283a/f2a900?text=LOGO" alt="Logo công ty">
+    <div>
+      <div class="brand-name">TÊN CÔNG TY</div>
+      <div class="brand-slogan">Slogan của công ty bạn</div>
+    </div>
+  </a>
+  <a class="call" href="tel:0900000000" aria-label="Gọi 0900 000 000">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg>
+    <span>0900 000 000</span>
+  </a>
+</div></header>
 
 <section class="banner" id="banner">
   <div class="wrap">
-    <div>
-      <h1 id="bannerTitle"></h1>
-      <p id="bannerText"></p>
-      <div class="chips-hero"><span id="heroCount"></span><span>Xem chi tiết từng màu</span><span>Dùng được trên mọi thiết bị</span></div>
-    </div>
-    <div class="strip" id="strip" aria-hidden="true"></div>
+    <h1>Bản Map Màu Chính Thức</h1>
+    <p>Chọn mã màu, xem chi tiết màu thực tế trên ảnh vuông và ảnh ngang. Liên hệ hotline để được tư vấn phối màu.</p>
+    <div class="swatchline" aria-hidden="true"><i style="background:#f2a900"></i><i style="background:#e4572e"></i><i style="background:#2e86ab"></i><i style="background:#76b041"></i><i style="background:#a06cd5"></i><i style="background:#f4f6f7"></i></div>
   </div>
 </section>
 
-<div class="toolbar" id="bang-mau">
-  <div class="wrap">
-    <div class="search" role="search">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-      <input id="q" type="search" placeholder="Tìm theo tên màu, ví dụ: xanh, đỏ, kem..." autocomplete="off" aria-label="Tìm màu theo tên">
-      <button class="clear" id="clear" type="button" aria-label="Xóa tìm kiếm">&times;</button>
-    </div>
-    <div class="filters" id="filters" role="group" aria-label="Lọc theo nhóm màu"></div>
-  </div>
+<!-- ===== TÌM KIẾM ===== -->
+<div class="tools">
+  <label class="searchbox">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input id="q" type="search" placeholder="Tìm theo tên màu / mã màu..." autocomplete="off" aria-label="Tìm màu theo tên">
+    <button class="clear" id="clear" type="button" aria-label="Xóa tìm kiếm">×</button>
+  </label>
+  <div class="chips" id="chips" role="group" aria-label="Lọc theo nhóm màu"></div>
+  <p class="count" id="count" aria-live="polite"></p>
 </div>
 
 <main>
-  <div class="wrap">
-    <p class="count" id="count" aria-live="polite"></p>
-    <div class="grid" id="grid"></div>
-    <div class="empty" id="empty"><strong>Không tìm thấy màu phù hợp</strong>Hãy thử từ khóa khác hoặc chọn nhóm &ldquo;Tất cả&rdquo;.</div>
-  </div>
+  <div class="grid" id="grid"></div>
 </main>
 
-<footer id="lien-he">
-  <div class="wrap">
-    <div><h3 id="fName"></h3><p id="fSlogan"></p></div>
-    <div><h3>Liên hệ</h3><p id="fPhone"></p><p id="fMail"></p></div>
-    <div><h3>Địa chỉ</h3><p id="fAddr"></p></div>
-    <div class="copy" id="fCopy"></div>
-  </div>
-</footer>
-
-<a class="fab" id="fab" href="#" aria-label="Gọi ngay">
-  <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg>
-</a>
-
-<!-- Cửa sổ chi tiết màu -->
-<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mName">
-  <div class="backdrop" id="backdrop"></div>
-  <div class="sheet">
-    <button class="close" id="closeBtn" type="button" aria-label="Đóng">&times;</button>
-    <div class="gallery">
-      <div class="g g-rect" id="mRect"></div>
-      <div class="g g-sq" id="mSq"></div>
+<!-- ===== CHI TIẾT MÀU ===== -->
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <div class="modal">
+    <div class="m-head">
+      <div><div class="m-title" id="mTitle"></div><div class="m-sub" id="mSub"></div></div>
+      <button class="m-close" id="mClose" aria-label="Đóng">×</button>
     </div>
-    <div class="body">
-      <span class="tag" id="mGroup"></span>
-      <h2 id="mName"></h2>
-      <p class="desc" id="mDesc"></p>
-      <div class="actions">
-        <button class="btn" id="copyBtn" type="button">Sao chép mã màu</button>
-        <a class="btn primary" id="mCall" href="#">Gọi tư vấn</a>
-      </div>
-      <div class="nav-mini">
-        <button id="prevBtn" type="button"></button>
-        <button id="nextBtn" type="button"></button>
-      </div>
+    <div class="m-body">
+      <figure class="fig sq"><figcaption>Ảnh vuông</figcaption><img id="imgSq" alt=""></figure>
+      <figure class="fig wd"><figcaption>Ảnh chữ nhật</figcaption><img id="imgWd" alt=""></figure>
+    </div>
+    <div class="m-nav">
+      <button id="prev">‹ Màu trước</button>
+      <button id="next">Màu sau ›</button>
     </div>
   </div>
 </div>
 
+<footer><div class="wrap">
+  <div><strong>TÊN CÔNG TY</strong><br>Số 1, Đường ABC, Quận XYZ, Hà Nội</div>
+  <div>Hotline: <a href="tel:0900000000"><strong>0900 000 000</strong></a><br>Website: www.congty.vn</div>
+</div></footer>
+
 <script>
 /* =====================================================
-   1. THÔNG TIN CÔNG TY - sửa tại đây
+   HƯỚNG DẪN: chỉ cần sửa danh sách COLORS bên dưới.
+   - code   : mã màu của bạn (bắt buộc). Tên hiển thị sẽ lấy theo mã này.
+   - name   : (tuỳ chọn) nếu sau này có tên màu, điền vào, nếu bỏ trống sẽ dùng mã.
+   - square : link ảnh VUÔNG
+   - wide   : link ảnh CHỮ NHẬT
+   - group  : nhóm màu, phải trùng với một tên trong GROUPS bên dưới
+   - hex    : (tuỳ chọn) màu viền nhận diện nhỏ dưới ảnh
    ===================================================== */
-const COMPANY = {
-  name: "Màu Việt Paint",
-  slogan: "Sắc màu cho mọi công trình",
-  phone: "0900 000 000",
-  email: "lienhe@mauvietpaint.vn",
-  address: "123 Đường ABC, Quận 1, TP. Hồ Chí Minh",
-  logo:   "https://placehold.co/200x200/c8102e/ffffff.png?text=MV",          // link logo
-  banner: "https://placehold.co/1600x700/10233a/10233a.png",               // link ảnh banner
-  bannerTitle: "Bảng màu sơn chính hãng",
-  bannerText: "Chọn màu, xem chi tiết và gọi ngay để được tư vấn phối màu miễn phí cho ngôi nhà của bạn."
-};
+const BANNER_IMAGE = ""; // dán link ảnh banner vào đây (để trống sẽ dùng nền xanh đậm)
 
-/* =====================================================
-   2. DANH SÁCH MÀU - thêm / sửa / xóa tại đây
-   img:     link ảnh VUÔNG của màu (hiện ở danh sách và trong chi tiết)
-   imgWide: link ảnh CHỮ NHẬT của màu (hiện trong chi tiết). Bỏ trống sẽ dùng lại ảnh vuông
-   Bỏ trống cả hai sẽ dùng ảnh mẫu theo mã HEX
-   ===================================================== */
-const sample = h => `https://placehold.co/600x600/${h}/${h}.png`;
-const sampleWide = h => `https://placehold.co/1200x600/${h}/${h}.png`;
+// Danh sách nhóm màu hiển thị ở bộ lọc. Thêm/sửa/xóa tuỳ ý.
+const GROUPS = ["Màu gỗ", "Màu vải", "Màu đá", "Màu kim loại"];
+
 const COLORS = [
-  {name:"Đỏ Rượu Vang",   code:"MV-101", hex:"8E1B2E", group:"Đỏ - Hồng",   desc:"Đỏ trầm sang trọng, hợp phòng khách và mảng tường nhấn."},
-  {name:"Đỏ Gạch Nung",   code:"MV-102", hex:"B5502F", group:"Đỏ - Hồng",   desc:"Gam đất nung ấm áp, gần gũi, phù hợp phong cách Indochine."},
-  {name:"Hồng Phấn",      code:"MV-103", hex:"F2C6CF", group:"Đỏ - Hồng",   desc:"Hồng nhẹ nhàng cho phòng ngủ bé gái hoặc không gian lãng mạn."},
-  {name:"Hồng San Hô",    code:"MV-104", hex:"F08A7E", group:"Đỏ - Hồng",   desc:"Tươi trẻ và nổi bật, tạo điểm nhấn cho quán cà phê, cửa hàng."},
-  {name:"Cam Hoàng Hôn",  code:"MV-201", hex:"E8782A", group:"Cam - Vàng",  desc:"Cam rực rỡ, tạo cảm giác năng lượng cho khu vực sinh hoạt chung."},
-  {name:"Vàng Nắng",      code:"MV-202", hex:"F4C430", group:"Cam - Vàng",  desc:"Vàng tươi sáng, giúp không gian bếp và phòng ăn thêm vui."},
-  {name:"Vàng Mật Ong",   code:"MV-203", hex:"D9A441", group:"Cam - Vàng",  desc:"Vàng ấm dịu, đi cùng nội thất gỗ rất hài hòa."},
-  {name:"Kem Bơ",         code:"MV-204", hex:"F3E5B8", group:"Cam - Vàng",  desc:"Kem nhạt dễ phối, làm không gian nhỏ trông rộng hơn."},
-  {name:"Xanh Rêu",       code:"MV-301", hex:"5F7A4B", group:"Xanh lá",     desc:"Xanh rêu tự nhiên, mang cảm giác thư giãn như khu vườn."},
-  {name:"Xanh Bạc Hà",    code:"MV-302", hex:"A8DCC5", group:"Xanh lá",     desc:"Mát mắt, hợp phòng trẻ em và không gian làm việc."},
-  {name:"Xanh Ô Liu",     code:"MV-303", hex:"7A7A2E", group:"Xanh lá",     desc:"Ô liu trầm, phù hợp phong cách retro và vintage."},
-  {name:"Xanh Lá Non",    code:"MV-304", hex:"9CCB4F", group:"Xanh lá",     desc:"Xanh non tươi tắn, tạo sức sống cho ban công, lối đi."},
-  {name:"Xanh Biển Sâu",  code:"MV-401", hex:"12456B", group:"Xanh dương",  desc:"Xanh đậm vững chãi, rất hợp văn phòng và phòng làm việc."},
-  {name:"Xanh Da Trời",   code:"MV-402", hex:"7DB9E8", group:"Xanh dương",  desc:"Trong trẻo, thoáng đãng, phù hợp phòng ngủ và phòng tắm."},
-  {name:"Xanh Ngọc",      code:"MV-403", hex:"2A9D8F", group:"Xanh dương",  desc:"Xanh ngọc hiện đại, tạo điểm nhấn nhẹ nhàng mà tinh tế."},
-  {name:"Xanh Pastel",    code:"MV-404", hex:"BFD9EA", group:"Xanh dương",  desc:"Xanh nhạt dịu mắt, dễ kết hợp với trắng và gỗ sáng."},
-  {name:"Tím Oải Hương",  code:"MV-501", hex:"A78BCB", group:"Tím",         desc:"Tím nhạt thư thái, gợi cảm giác nhẹ nhàng như cánh đồng lavender."},
-  {name:"Tím Mận",        code:"MV-502", hex:"5B2A56", group:"Tím",         desc:"Tím đậm quyền quý, hợp tường nhấn phía sau giường hoặc sofa."},
-  {name:"Trắng Tinh Khôi",code:"MV-601", hex:"F7F7F5", group:"Trung tính",  desc:"Trắng sạch, nền tảng cho mọi phong cách nội thất."},
-  {name:"Xám Khói",       code:"MV-602", hex:"9AA0A6", group:"Trung tính",  desc:"Xám trung tính hiện đại, dễ phối cùng mọi gam màu khác."},
-  {name:"Xám Than",       code:"MV-603", hex:"3E434A", group:"Trung tính",  desc:"Xám đậm mạnh mẽ, phù hợp phong cách công nghiệp."},
-  {name:"Be Cát",         code:"MV-604", hex:"D8C3A5", group:"Trung tính",  desc:"Be ấm áp, tạo cảm giác sang trọng, tối giản."},
-  {name:"Nâu Cà Phê",     code:"MV-605", hex:"6F4E37", group:"Trung tính",  desc:"Nâu đậm ấm cúng, hợp phòng làm việc và quán cà phê."},
-  {name:"Đen Mực",        code:"MV-606", hex:"1B1D21", group:"Trung tính",  desc:"Đen sâu, tạo điểm nhấn mạnh cho cửa, khung và chi tiết."}
-].map(c => ({...c, img: c.img || sample(c.hex), imgWide: c.imgWide || c.img || sampleWide(c.hex)}));
+  {code:"MS-001", group:"Màu gỗ", hex:"E8D5B7", square:"https://placehold.co/800x800/E8D5B7/333333?text=MS-001", wide:"https://placehold.co/1280x720/E8D5B7/333333?text=MS-001"},
+  {code:"MS-002", group:"Màu gỗ", hex:"F2A900", square:"https://placehold.co/800x800/F2A900/333333?text=MS-002", wide:"https://placehold.co/1280x720/F2A900/333333?text=MS-002"},
+  {code:"MS-003", group:"Màu vải", hex:"E4572E", square:"https://placehold.co/800x800/E4572E/ffffff?text=MS-003", wide:"https://placehold.co/1280x720/E4572E/ffffff?text=MS-003"},
+  {code:"MS-004", group:"Màu đá", hex:"2E86AB", square:"https://placehold.co/800x800/2E86AB/ffffff?text=MS-004", wide:"https://placehold.co/1280x720/2E86AB/ffffff?text=MS-004"},
+  {code:"MS-005", group:"Màu vải", hex:"76B041", square:"https://placehold.co/800x800/76B041/ffffff?text=MS-005", wide:"https://placehold.co/1280x720/76B041/ffffff?text=MS-005"},
+  {code:"MS-006", group:"Màu đá", hex:"A06CD5", square:"https://placehold.co/800x800/A06CD5/ffffff?text=MS-006", wide:"https://placehold.co/1280x720/A06CD5/ffffff?text=MS-006"},
+  {code:"MS-007", group:"Màu kim loại", hex:"10283A", square:"https://placehold.co/800x800/10283A/ffffff?text=MS-007", wide:"https://placehold.co/1280x720/10283A/ffffff?text=MS-007"},
+  {code:"MS-008", group:"Màu đá", hex:"D9D9D9", square:"https://placehold.co/800x800/D9D9D9/333333?text=MS-008", wide:"https://placehold.co/1280x720/D9D9D9/333333?text=MS-008"}
+];
 
-/* =====================================================
-   3. MÃ XỬ LÝ
-   ===================================================== */
+/* ===== Mã xử lý (không cần sửa) ===== */
 const $ = id => document.getElementById(id);
-const esc = s => String(s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
-const norm = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').trim();
-const tel = COMPANY.phone.replace(/[^\d+]/g,'');
+const grid = $("grid"), q = $("q"), countEl = $("count");
+let view = [], cur = -1, activeGroup = "";
 
-let activeGroup = 'Tất cả', query = '', list = COLORS.slice(), current = -1, lastFocus = null;
+const label = c => c.name && c.name.trim() ? c.name.trim() : c.code;
+const norm = s => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d").replace(/[\s\-_]/g,"");
+const ph = (w,h,t) => `https://placehold.co/${w}x${h}/e9eef1/5d7080?text=${encodeURIComponent(t)}`;
 
-// Điền thông tin công ty
-document.title = `Bảng màu sơn | ${COMPANY.name}`;
-$('logo').src = COMPANY.logo;
-$('logo').onerror = function(){ this.onerror = null; this.removeAttribute('src'); };
-$('banner').style.backgroundImage = `url("${COMPANY.banner}")`;
-$('brandName').textContent = $('fName').textContent = COMPANY.name;
-$('brandSlogan').textContent = $('fSlogan').textContent = COMPANY.slogan;
-$('callText').textContent = COMPANY.phone;
-['callBtn','fab','mCall'].forEach(id => $(id).href = 'tel:' + tel);
-$('tbAddr').textContent = COMPANY.address;
-$('tbMail').textContent = COMPANY.email; $('tbMail').href = 'mailto:' + COMPANY.email;
-$('bannerTitle').textContent = COMPANY.bannerTitle;
-$('bannerText').textContent = COMPANY.bannerText;
-$('heroCount').textContent = `${COLORS.length} màu có sẵn`;
-$('fPhone').innerHTML = `Điện thoại: <a href="tel:${tel}"><strong>${esc(COMPANY.phone)}</strong></a>`;
-$('fMail').textContent = 'Email: ' + COMPANY.email;
-$('fAddr').textContent = COMPANY.address;
-$('fCopy').textContent = `© ${new Date().getFullYear()} ${COMPANY.name}. Màu thực tế có thể khác nhẹ so với màn hình hiển thị.`;
-$('strip').innerHTML = COLORS.filter((_,i)=>i%2===0).slice(0,12).map(c=>`<i style="background:#${c.hex}"></i>`).join('');
-
-// Nhóm màu
-const groups = ['Tất cả', ...new Set(COLORS.map(c => c.group))];
-$('filters').innerHTML = groups.map(g => `<button type="button" data-g="${esc(g)}" aria-pressed="${g===activeGroup}">${esc(g)}</button>`).join('');
-$('filters').addEventListener('click', e => {
-  const b = e.target.closest('button'); if(!b) return;
-  activeGroup = b.dataset.g;
-  [...$('filters').children].forEach(x => x.setAttribute('aria-pressed', x === b));
-  render();
-});
-
-// Ảnh có dự phòng: nếu link lỗi sẽ hiện màu theo HEX
-function imgTag(c, eager, src = c.img){
-  return `<img src="${esc(src)}" alt="Màu ${esc(c.name)}" ${eager?'':'loading="lazy"'} onerror="this.onerror=null;this.remove()">`;
+function renderChips(key){
+  // số lượng trên mỗi nhóm tính theo ô tìm kiếm hiện tại
+  const inSearch = COLORS.filter(c => !key || norm(label(c)).includes(key) || norm(c.code).includes(key));
+  const items = [["", "Tất cả", inSearch.length], ...GROUPS.map(g => [g, g, inSearch.filter(c=>c.group===g).length])];
+  $("chips").innerHTML = "";
+  items.forEach(([val, text, n]) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "chip" + (activeGroup===val ? " on" : "");
+    b.setAttribute("aria-pressed", activeGroup===val);
+    b.innerHTML = `<span></span><small>${n}</small>`;
+    b.firstChild.textContent = text;
+    b.onclick = () => { activeGroup = val; render(); };
+    $("chips").appendChild(b);
+  });
 }
 
 function render(){
-  const q = norm(query);
-  list = COLORS.filter(c => (activeGroup === 'Tất cả' || c.group === activeGroup) && (!q || norm(c.name).includes(q)));
-  $('grid').innerHTML = list.map((c,i) => `
-    <button class="chip" type="button" data-i="${i}" style="--sw:#${c.hex}" aria-label="Xem chi tiết màu ${esc(c.name)}">
-      <div class="pic" style="background:#${c.hex}">${imgTag(c)}</div>
-      <div class="info"><div class="name">${esc(c.name)}</div><div class="code">${esc(c.code)}</div></div>
-    </button>`).join('');
-  $('empty').style.display = list.length ? 'none' : 'block';
-  $('count').textContent = list.length ? `Hiển thị ${list.length} màu${q ? ` cho "${query.trim()}"` : ''}` : '';
-  $('clear').style.display = query ? 'block' : 'none';
+  const key = norm(q.value.trim());
+  view = COLORS.filter(c =>
+    (!activeGroup || c.group === activeGroup) &&
+    (!key || norm(label(c)).includes(key) || norm(c.code).includes(key)));
+  renderChips(key);
+  $("clear").classList.toggle("show", q.value.length>0);
+  const gTxt = activeGroup ? ` trong ${activeGroup.toLowerCase()}` : "";
+  countEl.textContent = key ? `Tìm thấy ${view.length} màu${gTxt} cho “${q.value.trim()}”` : `${view.length} màu${gTxt}`;
+  grid.innerHTML = "";
+  if(!view.length){
+    grid.innerHTML = `<div class="empty"><b>Không tìm thấy màu phù hợp</b>Thử nhập mã khác hoặc xóa bộ lọc để xem tất cả.</div>`;
+    return;
+  }
+  const frag = document.createDocumentFragment();
+  view.forEach((c,i)=>{
+    const b = document.createElement("button");
+    b.className = "item"; b.type = "button";
+    b.style.setProperty("--c", c.hex ? "#"+c.hex.replace("#","") : "var(--accent)");
+    b.innerHTML = `<div class="thumb"><img loading="lazy" alt="Màu ${label(c)}"></div>
+      <div class="meta"><div class="name"></div><div class="hint"></div></div>`;
+    b.querySelector(".name").textContent = label(c);
+    b.querySelector(".hint").textContent = c.group || "Bấm để xem chi tiết";
+    const img = b.querySelector("img");
+    img.onerror = () => { img.onerror=null; img.src = ph(400,400,label(c)); };
+    img.src = c.square || ph(400,400,label(c));
+    b.onclick = () => openDetail(i);
+    frag.appendChild(b);
+  });
+  grid.appendChild(frag);
 }
 
-$('grid').addEventListener('click', e => {
-  const b = e.target.closest('.chip'); if(!b) return;
-  lastFocus = b; openModal(+b.dataset.i);
+function setImg(el, src, w, h, t){
+  el.onerror = () => { el.onerror=null; el.src = ph(w,h,t); };
+  el.src = src || ph(w,h,t);
+  el.alt = "Màu " + t;
+}
+
+function openDetail(i){
+  cur = (i + view.length) % view.length;
+  const c = view[cur];
+  $("mTitle").textContent = label(c);
+  $("mSub").textContent = [c.name ? "Mã: " + c.code : "", c.group || "", `${cur+1}/${view.length}`].filter(Boolean).join(" · ");
+  setImg($("imgSq"), c.square, 800, 800, label(c));
+  setImg($("imgWd"), c.wide, 1280, 720, label(c));
+  $("overlay").classList.add("open");
+  document.body.style.overflow = "hidden";
+  document.querySelector(".m-body").scrollTop = 0;
+}
+function closeDetail(){
+  $("overlay").classList.remove("open");
+  document.body.style.overflow = "";
+}
+
+$("mClose").onclick = closeDetail;
+$("overlay").addEventListener("click", e => { if(e.target.id==="overlay") closeDetail(); });
+$("prev").onclick = () => openDetail(cur-1);
+$("next").onclick = () => openDetail(cur+1);
+document.addEventListener("keydown", e => {
+  if(!$("overlay").classList.contains("open")) return;
+  if(e.key==="Escape") closeDetail();
+  if(e.key==="ArrowLeft") openDetail(cur-1);
+  if(e.key==="ArrowRight") openDetail(cur+1);
 });
-$('q').addEventListener('input', e => { query = e.target.value; render(); });
-$('clear').addEventListener('click', () => { $('q').value = ''; query = ''; render(); $('q').focus(); });
+q.addEventListener("input", render);
+$("clear").onclick = () => { q.value=""; render(); q.focus(); };
 
-// Chi tiết màu
-function openModal(i){
-  if(i < 0 || i >= list.length) return;
-  current = i;
-  const c = list[i];
-  $('mRect').style.background = $('mSq').style.background = '#' + c.hex;
-  $('mRect').innerHTML = imgTag(c, true, c.imgWide);
-  $('mSq').innerHTML = imgTag(c, true, c.img);
-  $('mName').textContent = c.code;
-  $('mGroup').textContent = c.group;
-  $('mDesc').textContent = c.desc;
-  $('copyBtn').textContent = 'Sao chép mã màu';
-  const p = list[i-1], n = list[i+1];
-  $('prevBtn').textContent = p ? '‹ ' + p.code : ''; $('prevBtn').style.visibility = p ? 'visible' : 'hidden';
-  $('nextBtn').textContent = n ? n.code + ' ›' : ''; $('nextBtn').style.visibility = n ? 'visible' : 'hidden';
-  $('modal').classList.add('open');
-  document.body.style.overflow = 'hidden';
-  $('closeBtn').focus();
-}
-function closeModal(){
-  $('modal').classList.remove('open');
-  document.body.style.overflow = '';
-  if(lastFocus && document.contains(lastFocus)) lastFocus.focus();
-}
-$('closeBtn').onclick = $('backdrop').onclick = closeModal;
-$('prevBtn').onclick = () => openModal(current - 1);
-$('nextBtn').onclick = () => openModal(current + 1);
-$('copyBtn').onclick = async () => {
-  const c = list[current], txt = c.code;
-  try { await navigator.clipboard.writeText(txt); }
-  catch(_) { const t = document.createElement('textarea'); t.value = txt; document.body.appendChild(t); t.select(); try{document.execCommand('copy')}catch(__){} t.remove(); }
-  $('copyBtn').textContent = 'Đã sao chép';
-};
-document.addEventListener('keydown', e => {
-  if(!$('modal').classList.contains('open')) return;
-  if(e.key === 'Escape') closeModal();
-  if(e.key === 'ArrowLeft') openModal(current - 1);
-  if(e.key === 'ArrowRight') openModal(current + 1);
-});
-// Vuốt trái/phải trên điện thoại để đổi màu
-let sx = null;
-$('modal').addEventListener('touchstart', e => sx = e.touches[0].clientX, {passive:true});
-$('modal').addEventListener('touchend', e => {
-  if(sx === null) return;
-  const dx = e.changedTouches[0].clientX - sx; sx = null;
-  if(Math.abs(dx) > 70) openModal(current + (dx < 0 ? 1 : -1));
-}, {passive:true});
-
+if(BANNER_IMAGE) $("banner").style.setProperty("--banner-img", `url("${BANNER_IMAGE}")`);
 render();
 </script>
 </body>
