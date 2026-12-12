@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bản Map Màu – Tên Công Ty</title>
+<title>Bảng Map Màu – AN KHÁNH</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -95,6 +95,46 @@ main{max-width:1240px;margin:0 auto;padding:0 1rem 3rem}
 .m-nav button{flex:1;border:1px solid var(--line);background:#fff;border-radius:10px;padding:.7rem;font:inherit;font-weight:600;cursor:pointer;color:var(--ink)}
 .m-nav button:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
 
+/* ===== TỦ 3D ===== */
+.studio{max-width:1240px;margin:1.2rem auto 0;padding:0 1rem;scroll-margin-top:90px}
+.st-card{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.st-stage{position:relative;display:flex}
+.stage{position:relative;flex:1;min-height:500px;background:radial-gradient(ellipse at 50% 30%,#f8fafb,#c9d3da);touch-action:none;cursor:grab;overflow:hidden}
+.stage:active{cursor:grabbing}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.st-loading,.nogl{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:1rem;color:var(--muted)}
+.st-hint{position:absolute;left:0;right:0;bottom:0;padding:.6rem .8rem;font-size:.78rem;color:#4c6070;text-align:center;pointer-events:none}
+.st-panel{padding:1.2rem;display:flex;flex-direction:column;gap:.8rem;min-width:0}
+.st-panel h2{font-size:1.3rem;font-weight:800;letter-spacing:-.01em}
+.st-sub{color:var(--muted);font-size:.9rem;margin-top:-.4rem}
+.parts{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:.5rem}
+.part{display:flex;align-items:center;gap:.6rem;text-align:left;font:inherit;color:inherit;background:#fff;border:2px solid var(--line);border-radius:12px;padding:.45rem;cursor:pointer;min-width:0}
+.part:hover{border-color:var(--ink2)}
+.part.on{border-color:var(--accent);background:#fff8e6}
+.part .sw{width:38px;height:38px;border-radius:8px;flex:none;border:1px solid rgba(0,0,0,.15);background-size:cover;background-position:center}
+.part b{display:block;font-size:.88rem;line-height:1.2}
+.part small{display:block;font-size:.74rem;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.st-actions{display:flex;flex-wrap:wrap;gap:.5rem}
+.btn{border:1px solid var(--line);background:#fff;color:var(--ink);font:inherit;font-weight:600;font-size:.86rem;padding:.5rem .85rem;border-radius:999px;cursor:pointer}
+.btn:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+.btn.on{background:var(--ink);color:#fff}
+.st-pick{font-size:.92rem;color:var(--muted)}
+.st-pick b{color:var(--ink)}
+.strip{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:.5rem;max-height:236px;overflow-y:auto;padding:.2rem}
+.sw-btn{border:0;background:none;padding:0;cursor:pointer;font:inherit;color:inherit;text-align:center;min-width:0}
+.sw-btn i{display:block;aspect-ratio:1/1;border-radius:10px;border:2px solid transparent;outline:1px solid var(--line);background-size:cover;background-position:center}
+.sw-btn span{display:block;font-size:.68rem;margin-top:.15rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sw-btn:hover i{transform:scale(1.05)}
+.sw-btn.on i{border-color:var(--accent);outline-color:var(--accent)}
+.st-msg{font-size:.84rem;color:var(--muted);min-height:1.2em}
+.m-nav{flex-wrap:wrap}
+.m-nav .m-paint{flex:1 0 100%;background:var(--accent);border-color:var(--accent);color:var(--ink);font-weight:700}
+.m-nav .m-paint:hover{background:var(--accent-d);border-color:var(--accent-d);color:var(--ink)}
+@media (max-width:820px){
+  .st-card{grid-template-columns:1fr}
+  .stage{min-height:0;height:min(112vw,540px)}
+}
+
 /* ===== FOOTER ===== */
 footer{background:var(--ink);color:#b9c8d3;font-size:.9rem}
 footer .wrap{padding:1.6rem 1rem;display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem}
@@ -115,11 +155,8 @@ footer strong{color:#fff}
 
 <!-- ===== HEADER ===== -->
 <div class="topbar"><div class="wrap">
-  <span>Địa chỉ: Tây Phương, Hà Nội</span>
-  <span>
-    <!-- Hotline: <a href="tel:0363981446">0363 981 446</a> -->
-    <!-- &nbsp;|&nbsp;  -->
-    <a href="mailto:ankhanhphuongthu@gmail.com">ankhanhphuongthu@gmail.com</a></span>
+  <span>Địa chỉ: Dị Nậu, Tây Phương, Thạch Thất</span>
+  <!-- <span>Hotline: <a href="tel:0900000000">0900 000 000</a> &nbsp;|&nbsp; <a href="mailto:info@congty.vn">info@congty.vn</a></span> -->
 </div></div>
 
 <header class="brandbar"><div class="wrap">
@@ -127,13 +164,13 @@ footer strong{color:#fff}
     <!-- Thay link logo của bạn vào src -->
     <img class="logo" src="https://res.cloudinary.com/vwpd831l/image/upload/v1796197204/Frame_5.png" alt="Logo công ty">
     <div>
-      <div class="brand-name">An Khánh</div>
+      <div class="brand-name">AN KHÁNH</div>
       <div class="brand-slogan">Tốt Gỗ Hơn Tốt Nước Sơn</div>
     </div>
   </a>
-  <!-- <a class="call" href="tel:0363981446" aria-label="Gọi 0363 981 446">
+  <!-- <a class="call" href="tel:0900000000" aria-label="Gọi 0900 000 000">
     <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg>
-    <span>0363 981 446</span>
+    <span>0900 000 000</span>
   </a> -->
 </div></header>
 
@@ -156,6 +193,28 @@ footer strong{color:#fff}
   <p class="count" id="count" aria-live="polite"></p>
 </div>
 
+<section class="studio" id="studio" aria-label="Tô màu lên tủ 3D">
+  <div class="st-card">
+    <div class="st-stage">
+      <div class="stage" id="stage"><div class="st-loading">Đang tải mô hình 3D…</div></div>
+      <div class="st-hint">Kéo để xoay lên/xuống/trái/phải · Cuộn hoặc chụm 2 ngón để phóng to · Chạm vào bộ phận để chọn</div>
+    </div>
+    <div class="st-panel">
+      <h2>Tô màu lên tủ áo 3D</h2>
+      <p class="st-sub">Mỗi bộ phận tô được một màu riêng. Chọn bộ phận, rồi bấm vào màu bên dưới.</p>
+      <div class="parts" id="parts"></div>
+      <div class="st-actions">
+        <button class="btn" id="autoBtn" type="button">Tự xoay</button>
+        <button class="btn" id="allBtn" type="button">Tô cả tủ cùng màu</button>
+        <button class="btn" id="resetBtn" type="button">Đặt lại</button>
+      </div>
+      <div class="st-pick">Màu sẽ tô cho: <b id="selName"></b></div>
+      <div class="strip" id="strip"></div>
+      <p class="st-msg" id="studioMsg" aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
 <main>
   <div class="grid" id="grid"></div>
 </main>
@@ -172,6 +231,7 @@ footer strong{color:#fff}
       <figure class="fig wd"><figcaption>Ảnh chữ nhật</figcaption><img id="imgWd" alt=""></figure>
     </div>
     <div class="m-nav">
+      <button class="m-paint" id="mPaint" type="button">Tô màu này lên tủ 3D</button>
       <button id="prev">‹ Màu trước</button>
       <button id="next">Màu sau ›</button>
     </div>
@@ -179,10 +239,11 @@ footer strong{color:#fff}
 </div>
 
 <footer><div class="wrap">
-  <div><strong>Công Ty AN KHÁNH</strong><br>Tây Phương, Hà Nội</div>
-  <!-- <div>Hotline: <a href="tel:0363981446"><strong>0363 981 446</strong></a><br>Website: www.ankhanh.vn</div> -->
+  <div><strong>AN KHÁNH</strong><br>Dị Nậu, Tây Phương, Thạch Thất</div>
+  <!-- <div>Hotline: <a href="tel:0900000000"><strong>0900 000 000</strong></a><br>Website: www.congty.vn</div> -->
 </div></footer>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 /* =====================================================
    HƯỚNG DẪN: chỉ cần sửa danh sách COLORS bên dưới.
@@ -196,7 +257,15 @@ footer strong{color:#fff}
 const BANNER_IMAGE = ""; // dán link ảnh banner vào đây (để trống sẽ dùng nền xanh đậm)
 
 // Danh sách nhóm màu hiển thị ở bộ lọc. Thêm/sửa/xóa tuỳ ý.
+// const GROUPS = ["Màu gỗ", "Màu vải", "Màu đá", "Màu kim loại"];
 const GROUPS = ["Vân Gỗ", "Trang Trí", "Vân Vải", "Đơn Sắc"];
+
+
+/* const COLORS = [
+  {code:"MS-001", group:"Màu gỗ", hex:"E8D5B7", square:"https://placehold.co/800x800/E8D5B7/333333?text=MS-001", wide:"https://placehold.co/1280x720/E8D5B7/333333?text=MS-001"},
+]; */
+
+
 
 const COLORS = [
   {code:"268", group:"Trang Trí", hex:"", square:"https://res.cloudinary.com/vwpd831l/image/upload/v1796462832/268.png", wide:"https://res.cloudinary.com/vwpd831l/image/upload/v1796462832/268-full.png"},
@@ -244,6 +313,8 @@ const COLORS = [
   {code:"283", group:"Trang Trí", hex:"", square:"https://res.cloudinary.com/vwpd831l/image/upload/v1796462822/283.png", wide:"https://res.cloudinary.com/vwpd831l/image/upload/v1796462822/283-full.png"},
 ];
 
+
+
 /* ===== Mã xử lý (không cần sửa) ===== */
 const $ = id => document.getElementById(id);
 const grid = $("grid"), q = $("q"), countEl = $("count");
@@ -275,6 +346,7 @@ function render(){
     (!activeGroup || c.group === activeGroup) &&
     (!key || norm(label(c)).includes(key) || norm(c.code).includes(key)));
   renderChips(key);
+  renderStrip();
   $("clear").classList.toggle("show", q.value.length>0);
   const gTxt = activeGroup ? ` trong ${activeGroup.toLowerCase()}` : "";
   countEl.textContent = key ? `Tìm thấy ${view.length} màu${gTxt} cho “${q.value.trim()}”` : `${view.length} màu${gTxt}`;
@@ -335,6 +407,231 @@ document.addEventListener("keydown", e => {
 });
 q.addEventListener("input", render);
 $("clear").onclick = () => { q.value=""; render(); q.focus(); };
+
+/* ===================== TỦ 3D ===================== */
+const PARTS = [
+  {key:"body",   name:"Thân tủ"},
+  {key:"top",    name:"Nóc tủ"},
+  {key:"doorL",  name:"Cửa trái"},
+  {key:"doorR",  name:"Cửa phải"},
+  {key:"handle", name:"Tay nắm"}
+];
+const DEFAULTS = {body:"#f1f1ef", top:"#f1f1ef", doorL:"#f1f1ef", doorR:"#f1f1ef", handle:"#151515"};
+const partColor = {};           // key -> màu đã tô (null = mặc định)
+let selected = "doorL", lastColor = null, studioApi = null;
+const cssUrl = u => 'url("' + String(u).replace(/"/g,"%22") + '")';
+const partName = k => PARTS.find(p=>p.key===k).name;
+const say = t => { $("studioMsg").textContent = t; };
+
+function swatchStyle(el, c, fallback){
+  el.style.backgroundColor = c && c.hex ? "#"+c.hex.replace("#","") : (fallback||"#e9eef1");
+  el.style.backgroundImage = c && c.square ? cssUrl(c.square) : "none";
+}
+function renderParts(){
+  const box = $("parts"); box.innerHTML = "";
+  PARTS.forEach(p=>{
+    const c = partColor[p.key];
+    const b = document.createElement("button");
+    b.type="button"; b.className="part"+(p.key===selected?" on":"");
+    b.innerHTML = '<span class="sw"></span><span style="min-width:0"><b></b><small></small></span>';
+    b.querySelector("b").textContent = p.name;
+    b.querySelector("small").textContent = c ? label(c) : "Mặc định";
+    swatchStyle(b.querySelector(".sw"), c, DEFAULTS[p.key]);
+    b.onclick = () => studioApi ? studioApi.select(p.key) : selectPart(p.key);
+    box.appendChild(b);
+  });
+  $("selName").textContent = partName(selected);
+}
+function renderStrip(){
+  const box = $("strip"); if(!box) return; box.innerHTML = "";
+  if(!view.length){ box.innerHTML = '<div style="grid-column:1/-1;color:var(--muted);font-size:.9rem">Không có màu phù hợp bộ lọc.</div>'; return; }
+  view.forEach(c=>{
+    const b = document.createElement("button");
+    b.type="button"; b.className="sw-btn"+(partColor[selected]===c?" on":"");
+    b.title = label(c);
+    b.innerHTML = "<i></i><span></span>";
+    b.querySelector("span").textContent = label(c);
+    swatchStyle(b.querySelector("i"), c);
+    b.onclick = () => paintSelected(c);
+    box.appendChild(b);
+  });
+}
+function selectPart(k){ selected = k; renderParts(); renderStrip(); }
+function paintSelected(c){
+  lastColor = c; partColor[selected] = c;
+  if(studioApi) studioApi.paint(selected, c);
+  say(`Đã tô ${label(c)} lên ${partName(selected).toLowerCase()}.`);
+  renderParts(); renderStrip();
+}
+
+function init3D(){
+  const host = $("stage");
+  const fail = m => { host.innerHTML = '<div class="nogl">'+m+'</div>'; };
+  if(!window.THREE) return fail("Không tải được thư viện 3D. Hãy kiểm tra kết nối mạng rồi tải lại trang.");
+  let renderer;
+  try{ renderer = new THREE.WebGLRenderer({antialias:true, alpha:true}); }
+  catch(e){ return fail("Thiết bị/trình duyệt này không hỗ trợ WebGL nên không hiển thị được mô hình 3D."); }
+  host.innerHTML = "";
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1, 2));
+  renderer.outputEncoding = THREE.sRGBEncoding;
+  renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  host.appendChild(renderer.domElement);
+  const el = renderer.domElement;
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(32, 1, .1, 50);
+  const maxAniso = renderer.capabilities.getMaxAnisotropy();
+
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x8a97a3, .8));
+  const sun = new THREE.DirectionalLight(0xffffff, .75); sun.position.set(2.5,4,3); sun.castShadow = true;
+  sun.shadow.mapSize.set(1024,1024); sun.shadow.bias = -.0008;
+  Object.assign(sun.shadow.camera,{left:-2,right:2,top:3,bottom:-1,near:.5,far:12}); scene.add(sun);
+  const fill = new THREE.DirectionalLight(0xffffff,.3); fill.position.set(-3,2,-2); scene.add(fill);
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(20,20), new THREE.ShadowMaterial({opacity:.22}));
+  floor.rotation.x = -Math.PI/2; floor.receiveShadow = true; scene.add(floor);
+
+  // ---- Dựng tủ (đơn vị cm, thu nhỏ về mét) ----
+  const g = new THREE.Group(); g.scale.setScalar(.01); scene.add(g);
+  const meshes = {}; PARTS.forEach(p=>meshes[p.key]=[]);
+  const lin = (col,hex) => col.set(hex).convertSRGBToLinear();
+  function box(key,w,h,d,x,y,z){
+    const mat = new THREE.MeshStandardMaterial({roughness:.55, metalness:0});
+    lin(mat.color, DEFAULTS[key]);
+    const m = new THREE.Mesh(new THREE.BoxGeometry(w,h,d), mat);
+    m.position.set(x,y,z); m.castShadow = m.receiveShadow = true;
+    m.userData = {part:key, dims:[w,h,d]}; g.add(m); meshes[key].push(m);
+  }
+  const W=90,H=180,D=50,T=2;
+  box("body",T,H-T,D,-(W/2-T/2),(H-T)/2,0);            // hông trái
+  box("body",T,H-T,D, (W/2-T/2),(H-T)/2,0);            // hông phải
+  box("body",W-2*T,T,D,0,T/2,0);                        // đáy
+  box("body",W-2*T,H-2*T,1,0,H/2,-D/2+.5);             // lưng
+  box("top",W,T,D,0,H-T/2,0);                           // nóc
+  box("doorL",W/2-.3,H-3,1.8,-W/4,H/2,D/2+.9);         // cửa trái
+  box("doorR",W/2-.3,H-3,1.8, W/4,H/2,D/2+.9);         // cửa phải
+  box("handle",1.6,24,2.4,-3.6,100,D/2+3);             // tay nắm trái
+  box("handle",1.6,24,2.4, 3.6,100,D/2+3);             // tay nắm phải
+
+  // ---- Ảnh màu -> vật liệu ----
+  const texCache = {}, tokens = {};
+  function loadTex(url){
+    if(!url) return Promise.resolve(null);
+    if(!texCache[url]) texCache[url] = new Promise(res=>{
+      new THREE.TextureLoader().setCrossOrigin("anonymous").load(url, t=>res(t), undefined, ()=>res(null));
+    });
+    return texCache[url];
+  }
+  function repeatFor(dims){
+    const [w,h,d] = dims;
+    return h < Math.min(w,d) ? [w/60, d/60] : [Math.max(w,d)/60, h/60];   // 1 ô ảnh ≈ 60cm
+  }
+  function paint(key, c){
+    const tok = tokens[key] = (tokens[key]||0)+1;
+    loadTex(c.square).then(base=>{
+      if(tok !== tokens[key]) return;
+      meshes[key].forEach(m=>{
+        const mat = m.material;
+        if(mat.map){ mat.map.dispose(); mat.map = null; }
+        if(base){
+          const t = base.clone(); t.wrapS = t.wrapT = THREE.MirroredRepeatWrapping;
+          const r = repeatFor(m.userData.dims); t.repeat.set(r[0], r[1]);
+          t.encoding = THREE.sRGBEncoding; t.anisotropy = maxAniso; t.needsUpdate = true;
+          mat.map = t; mat.color.set(0xffffff);
+        }else{
+          lin(mat.color, c.hex ? "#"+c.hex.replace("#","") : "#cccccc");
+        }
+        mat.needsUpdate = true;
+      });
+      if(!base) say(`Không tải được ảnh ${label(c)} (link ảnh cần cho phép CORS) nên tô bằng mã hex.`);
+      need = true;
+    });
+  }
+  function resetAll(){
+    PARTS.forEach(p=>{
+      tokens[p.key] = (tokens[p.key]||0)+1; partColor[p.key] = null;
+      meshes[p.key].forEach(m=>{ if(m.material.map){m.material.map.dispose(); m.material.map=null;}
+        lin(m.material.color, DEFAULTS[p.key]); m.material.needsUpdate = true; });
+    });
+    need = true;
+  }
+
+  // ---- Điều khiển xoay / zoom ----
+  const target = new THREE.Vector3(0,.9,0);
+  let theta=.55, phi=1.38, dist=3.9, need=true, flash=0, auto=false;
+  const clamp = (v,a,b)=>Math.max(a,Math.min(b,v));
+  function place(){
+    const sp = Math.sin(phi);
+    camera.position.set(target.x+dist*sp*Math.sin(theta), target.y+dist*Math.cos(phi), target.z+dist*sp*Math.cos(theta));
+    camera.lookAt(target); need = true;
+  }
+  const ptrs = new Map(); let moved=0, downT=0, lastPinch=0;
+  const pinch = () => { const a=[...ptrs.values()]; return a.length<2 ? 0 : Math.hypot(a[0].x-a[1].x, a[0].y-a[1].y); };
+  const stopAuto = () => { if(auto){ auto=false; $("autoBtn").classList.remove("on"); } };
+  el.addEventListener("pointerdown", e=>{
+    el.setPointerCapture(e.pointerId); ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
+    if(ptrs.size===1){ moved=0; downT=performance.now(); }
+    lastPinch = pinch(); stopAuto();
+  });
+  el.addEventListener("pointermove", e=>{
+    const p = ptrs.get(e.pointerId); if(!p) return;
+    const dx=e.clientX-p.x, dy=e.clientY-p.y; p.x=e.clientX; p.y=e.clientY;
+    if(ptrs.size===1){ moved += Math.abs(dx)+Math.abs(dy); theta -= dx*.008; phi = clamp(phi-dy*.008,.2,1.7); place(); }
+    else if(ptrs.size===2){ const d=pinch(); if(lastPinch&&d) dist = clamp(dist*lastPinch/d,1.8,7); lastPinch=d; moved+=10; place(); }
+  });
+  const endPtr = (e,pick)=>{
+    if(!ptrs.has(e.pointerId)) return; ptrs.delete(e.pointerId); lastPinch = 0;
+    if(pick && ptrs.size===0 && moved<6 && performance.now()-downT<500) pickAt(e);
+  };
+  el.addEventListener("pointerup", e=>endPtr(e,true));
+  el.addEventListener("pointercancel", e=>endPtr(e,false));
+  el.addEventListener("wheel", e=>{ e.preventDefault(); stopAuto(); dist = clamp(dist*Math.exp(e.deltaY*.001),1.8,7); place(); }, {passive:false});
+
+  const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
+  function pickAt(e){
+    const r = el.getBoundingClientRect();
+    ndc.set(((e.clientX-r.left)/r.width)*2-1, -((e.clientY-r.top)/r.height)*2+1);
+    ray.setFromCamera(ndc, camera);
+    const hit = ray.intersectObjects(g.children)[0];
+    if(hit) select(hit.object.userData.part);
+  }
+  function setGlow(v){
+    PARTS.forEach(p=>meshes[p.key].forEach(m=>{
+      m.material.emissive.setRGB(.95,.62,0).multiplyScalar(p.key===selected ? v*.4 : 0);
+    }));
+  }
+  function select(k){ selectPart(k); flash = 1; need = true; }
+
+  // ---- Vòng lặp vẽ (chỉ vẽ khi có thay đổi) ----
+  function resize(){
+    const w = host.clientWidth, h = host.clientHeight; if(!w||!h) return;
+    renderer.setSize(w,h,false); camera.aspect = w/h; camera.updateProjectionMatrix(); need = true;
+  }
+  new ResizeObserver(resize).observe(host);
+  (function frame(){
+    requestAnimationFrame(frame);
+    if(auto){ theta += .006; place(); }
+    if(flash>0){ flash = Math.max(0, flash-.035); setGlow(flash); need = true; }
+    if(need){ need = false; renderer.render(scene,camera); }
+  })();
+
+  $("autoBtn").onclick = () => { auto = !auto; $("autoBtn").classList.toggle("on", auto); };
+  $("allBtn").onclick = () => {
+    if(!lastColor){ say("Hãy chọn một màu trước, rồi bấm lại nút này."); return; }
+    PARTS.forEach(p=>{ partColor[p.key] = lastColor; paint(p.key, lastColor); });
+    say(`Đã tô cả tủ bằng màu ${label(lastColor)}.`); renderParts(); renderStrip();
+  };
+  $("resetBtn").onclick = () => { resetAll(); say("Đã đặt lại màu mặc định."); renderParts(); renderStrip(); };
+
+  resize(); place();
+  studioApi = {paint, select};
+}
+
+$("mPaint").onclick = () => {
+  if(cur < 0 || !view[cur]) return;
+  paintSelected(view[cur]); closeDetail();
+  $("studio").scrollIntoView({behavior:"smooth", block:"start"});
+};
+renderParts();
+init3D();
 
 if(BANNER_IMAGE) $("banner").style.setProperty("--banner-img", `url("${BANNER_IMAGE}")`);
 render();
